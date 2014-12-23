@@ -4,4 +4,6 @@ All of the data in the Building Monitoring System is stored in a [SQLite](http:/
 
 A cron script is set up to back that file up into the directory `<project root>/bmsapp/data/bak`.  The data file is gzipped and stored with a file name indicating when it was backed up.
 
-Any ad hoc analysis of the data can be done by simply copying the SQLite data file or one of the backed up versions of the data file onto a separate system for analysis.  A number of client applications are available to display and query SQLite database data.  Most programming and scripting languages have drivers for accessing SQLite data
+Any ad hoc analysis of the data can be done by simply copying the SQLite data file or one of the backed up versions of the data file onto a separate system for analysis.  A number of client applications are available to display and query SQLite database data.  Most programming and scripting languages have drivers for accessing SQLite data.  So, there are many tools available to analyze the data.
+
+The data structure within the SQLite database is simple.  The data from each sensor occupies its own table. The name of the table is the "Sensor ID" that is entered in the Admin interface for the Building Monitoring System.  For example, for Monnit Wireless Sensors, the sensor ID is the Monnit ID, e.g. "27613".
