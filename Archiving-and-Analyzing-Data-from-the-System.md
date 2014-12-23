@@ -9,4 +9,6 @@ Any ad hoc analysis of the data can be done by simply copying the SQLite data fi
 The data structure within the SQLite database is simple.  The data from each sensor occupies its own table. The name of the table is the "Sensor ID" that is entered in the Admin interface for the Building Monitoring System.  For example, for Monnit Wireless Sensors, the sensor ID is the Monnit ID, e.g. "27613". (When using SQL statements to query the data, table names that are numeric, such as "27613" should be enclosed in square brackets, e.g. `[27613]`, in order for proper execution of the SQL statement.)
 
 Each sensor table has two fields: 
-    'ts': The time the sensor reading occurred as an integer UNIX timestamp (seconds past Midnight Jan 1, 1970 UTC).
+
+- 'ts': The time the sensor reading occurred as an integer UNIX timestamp (seconds past Midnight Jan 1, 1970 UTC).
+- 'val': The value of the sensor reading in the final engineering units.  Those units can be found in the Sensors table in the Admin interface.
