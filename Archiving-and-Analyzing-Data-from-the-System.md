@@ -1,4 +1,4 @@
-All of the data in the Building Monitoring System is stored in a SQLite database file.  The SQLite database file is stored as:
+All of the data in the Building Monitoring System is stored in a [SQLite](http://www.sqlite.org/) database file.  The SQLite database file is stored as:
 
     <project root>/bmsapp/data/bms_data.sqlite
 
