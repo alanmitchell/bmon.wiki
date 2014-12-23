@@ -29,3 +29,5 @@ cursor = conn.cursor()
 for rec in cursor.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall():
     print rec['name']    # Prints the table name, which is the Sensor ID
 ```
+
+Note that there are two special tables in the database that are *not* sensor tables.  Those are the `_last_raw` table, which holds the last reading posted from certain tables, and the `_junk` table, which is used to lock the database when a backup is occurring.
