@@ -12,3 +12,20 @@ Each sensor table has two fields:
 
 - `ts`: The time the sensor reading occurred as an integer UNIX timestamp (seconds past Midnight Jan 1, 1970 UTC).
 - `val`: The value of the sensor reading in the final engineering units.  Those units can be found in the Sensors table in the Admin interface.
+
+If it is necessary to remove older data from the active SQLite database, normal SQL commands can be used to select and delete data prior to a particular timestamp.  The easiest approach is probably to write a Python script to perform the deletion.  Note that code similar to the following can be used to iterate across each sensor table present in the database:
+
+```python
+        import sqlite3
+        conn = sqlite3.connect(fname)
+
+        # use the SQLite Row row_factory for all Select queries
+        conn.row_factory = sqlite3.Row
+
+        # now create a cursor object
+        cursor = conn.cursor()
+
+        # iterate across the sensor tables        
+        for rec in cursor.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall():
+            print rec['name']
+```
