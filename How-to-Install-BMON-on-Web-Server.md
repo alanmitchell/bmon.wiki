@@ -1,8 +1,13 @@
+List the skills needed for this installation process.  Somewhere at a higher level of the documentation, describe the three roles of people using this app:
+* IT Administrator
+* App Administrator
+* App User
+
 Instructions for Webfaction Hosting Service
 
 [Detailed Documentation from Web Faction](http://docs.webfaction.com/software/django/getting-started.html).
 
-* Create Website
+## Create the Website
   * Install on subdomain
   * Application is Django 1.7.3 using Python 2.7.  Does not support Python 3.x.  Screenshot of Application create (django_app_create.png)
   * Static Media app.  Screenshot (static_app_create.png)
@@ -11,21 +16,19 @@ Instructions for Webfaction Hosting Service
 
 Skip the section on "Create a Database", since BMON uses the SQLite file-based database.
 
-In the "Configuring Django" section, follow the instructions to delete the `myproject` default project that was created for you, as we will install the `bmon` project instead.
-
-Configuring Django
+## Configuring Django
 
 Now, configure the Django application to use the static media application, send email, and connect to the database.
 
-Note
-Do you have your own project ready to go or do you want to start a project with a name other than the default? To substitute myproject by creating a new project or uploading your own:
+1. Open an SSH session.
 
-Open an SSH session.
-Enter cd $HOME/webapps/django_app, where django_app is the name of the Django application as it appears on the control panel, and press Enter.
-Enter rm -rf ./myproject and press Enter.
-If applicable, upload your project directory to $HOME/webapps/django_app.
-Otherwise, enter ./bin/django-admin.py startproject project.
-Open $HOME/webapps/django_app/apache2/conf/httpd.conf in a text editor.
+2. Enter `cd $HOME/webapps/<django_app>`, where `<django_app>` is the name of the Django application as it appears on the control panel, and press Enter.
+
+3. Enter `rm -rf ./myproject` and press Enter.
+
+4. Clone the BMON project into your project directory of `$HOME/webapps/<django_app>`.
+
+Open `$HOME/webapps/<django_app>/apache2/conf/httpd.conf` in a text editor.
 Change the WSGIDaemonProcess‘s python-path option. Replace this line:
 WSGIDaemonProcess <django_app> processes=2 threads=12 python-path=/home/<username>/webapps/<django_app>:/home/<username>/webapps/<django_app>/myproject:/home/<username>/webapps/<django_app>/lib/<python>
 with this line:
