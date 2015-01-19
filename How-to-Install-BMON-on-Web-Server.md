@@ -9,10 +9,10 @@ Instructions for Webfaction Hosting Service
 
 ## Create the Website
   * Install on subdomain
-  * Application is Django 1.7.3 using Python 2.7.  Does not support Python 3.x.  Screenshot of Application create (django_app_create.png)
-  * Static Media app.  Screenshot (static_app_create.png)
+  * Use `bmon_django` for application name. Application is Django 1.7.3 using Python 2.7.  Does not support Python 3.x.  Screenshot of Application create (django_app_create.png)
+  * Static Media app.  Use `bmon_static` as static app name. Screenshot (static_app_create.png)
   * Screenshot of Website create (website_create.png)
-  * Test progress by going to your website URL (bms.ahfctest.webfactional.com in this example) and you should get an "It Worked" page in response.
+  * Test progress by going to your website URL (bmon.ahfctest.webfactional.com in this example) and you should get an "It Worked" page in response.
 
 Skip the section on "Create a Database", since BMON uses the SQLite file-based database.
 
@@ -22,24 +22,31 @@ Now, configure the Django application to use the static media application, send 
 
 1. Open an SSH session.
 
-2. Enter `cd $HOME/webapps/<django_app>`, where `<django_app>` is the name of the Django application as it appears on the control panel, and press Enter.
+2. Enter `cd $HOME/webapps/bmon_django` and press Enter.
 
 3. Enter `rm -rf ./myproject` and press Enter.
 
-4. Clone the BMON project into your project directory of `$HOME/webapps/<django_app>`.
+4. Clone the BMON project into your project directory of `$HOME/webapps/bmon_django`.
 
-Open `$HOME/webapps/<django_app>/apache2/conf/httpd.conf` in a text editor.
-Change the WSGIDaemonProcess‘s python-path option. Replace this line:
-WSGIDaemonProcess <django_app> processes=2 threads=12 python-path=/home/<username>/webapps/<django_app>:/home/<username>/webapps/<django_app>/myproject:/home/<username>/webapps/<django_app>/lib/<python>
+5. Open `$HOME/webapps/bmon_django/apache2/conf/httpd.conf` in a text editor.
+
+6. Change the WSGIDaemonProcess‘s python-path option. Replace this line:
+```
+WSGIDaemonProcess bmon_django processes=2 threads=12 python-path=/home/<username>/webapps/bmon_django :/home/<username>/webapps/bmon_django/myproject:/home/<username>/webapps/bmon_django/lib/<python>
+```
 with this line:
-WSGIDaemonProcess <django_app> processes=2 threads=12 python-path=/home/<username>/webapps/<django_app>:/home/<username>/webapps/<django_app>/<project>:/home/<username>/webapps/<django_app>/lib/<python>
+```
+WSGIDaemonProcess bmon_django processes=2 threads=12 python-path=/home/<username>/webapps/bmon_django:/home/<username>/webapps/bmon_django/bmon:/home/<username>/webapps/bmon_django/lib/python2.7
+```
 where
-<django_app> is the name of Django application,
-<username> is your username,
-<python> is the Python version associated with the application (for example, python2.7), and
-<project> is the name of your Django project.
-Change WSGIScriptAlias / /home/username/webapps/django_app/myproject/myproject/wsgi.py to WSGIScriptAlias / /home/username/webapps/django_app/project/project/wsgi.py.
-Save your changes and close the file.
+`<username>` is your username.
+
+Change `WSGIScriptAlias / /home/username/webapps/bmon_django/myproject/myproject/wsgi.py` to WSGIScriptAlias / /home/username/webapps/bmon_django/bmon/bmon/wsgi.py.
+
+7. Save your changes and close the file.
+
+## Creating the BMON Django Settings File
+
 Be sure to update your Django settings to use your new database and media applications.
 
 Connecting Django to a Database
