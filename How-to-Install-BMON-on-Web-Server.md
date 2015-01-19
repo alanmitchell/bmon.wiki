@@ -32,7 +32,7 @@ Now, configure the Django application to use the static media application, send 
 
 6. Change the WSGIDaemonProcess‘s python-path option. Replace this line:
 ```
-WSGIDaemonProcess bmon_django processes=2 threads=12 python-path=/home/<username>/webapps/bmon_django :/home/<username>/webapps/bmon_django/myproject:/home/<username>/webapps/bmon_django/lib/<python>
+WSGIDaemonProcess bmon_django processes=2 threads=12 python-path=/home/<username>/webapps/bmon_django :/home/<username>/webapps/bmon_django/myproject:/home/<username>/webapps/bmon_django/lib/python2.7
 ```
 with this line:
 ```
@@ -41,7 +41,7 @@ WSGIDaemonProcess bmon_django processes=2 threads=12 python-path=/home/<username
 where
 `<username>` is your username.
 
-Change `WSGIScriptAlias / /home/username/webapps/bmon_django/myproject/myproject/wsgi.py` to WSGIScriptAlias / /home/username/webapps/bmon_django/bmon/bmon/wsgi.py.
+Change `WSGIScriptAlias / /home/username/webapps/bmon_django/myproject/myproject/wsgi.py` to `WSGIScriptAlias / /home/username/webapps/bmon_django/bmon/bmon/wsgi.py`.
 
 7. Save your changes and close the file.
 
