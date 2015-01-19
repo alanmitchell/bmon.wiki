@@ -40,7 +40,6 @@ WSGIDaemonProcess bmon_django processes=2 threads=12 python-path=/home/<username
 ```
 where
 `<username>` is your username.
-
 Change 
 ```
 WSGIScriptAlias / /home/username/webapps/bmon_django/myproject/myproject/wsgi.py
@@ -49,7 +48,6 @@ to
 ```
 WSGIScriptAlias / /home/username/webapps/bmon_django/bmon/bmon/wsgi.py
 ```
-
 7. Save your changes and close the file.
 
 ## Creating the BMON Django Settings File
