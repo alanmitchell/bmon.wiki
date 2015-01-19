@@ -48,7 +48,7 @@ to
 ```
 WSGIScriptAlias / /home/username/webapps/bmon_django/bmon/bmon/wsgi.py
 ```
-7. Save your changes and close the file.
+Save your changes and close the file.
 
 ## Creating the BMON Django Settings File
 
