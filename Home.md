@@ -1,1 +1,1 @@
-Welcome to the bmon wiki!
+Welcome to the BMON wiki!
