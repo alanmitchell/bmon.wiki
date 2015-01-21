@@ -7,7 +7,7 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 
 [Detailed Documentation from Web Faction](http://docs.webfaction.com/software/django/getting-started.html).
 
-## Create the Website
+## Create the Website and Install the Django Application
 
 * Log into the Webfaction Control Panel and click `DOMAINS/WEBSITES` from the menu bar.
 
@@ -20,7 +20,7 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 * In the `Domains` field, select or type in the domain or subdomain where you want to acess the BMON site.  For this example, we are accessing the site on the subdomain `bmon.ahfctest.webfactional.com`, so we type that into the field.  If your domain does not exist, you will get a prompt that will allow you to create the domain or subdomain.
 
 * Click the `Add an application` button and select `Create a new application`.
-    - For the `Name` of the application, use `bmon_django`; the `App category` is `Django`; the `App type` is a Django release of 1.7.3 or greater, paired with Python 2.7.  The BMON app does not support Python 3.x. Leave other fields at their default values.  Click the `Save` button to complete the Application setup.
+    - For the `Name` of the application, use `bmon_django`; the `App category` is `Django`; the `App type` is a Django release of 1.7.3 or greater, paired with Python 2.7.  (BMON does not work with Django versions prior to 1.7). Also, the BMON app does not support Python 3.x. Leave other fields at their default values.  Click the `Save` button to complete the Application setup.
 
 * Now we need to create the app to serve static files such as JavaScript files, stylesheets, and images.  As before, click the `Add an application` button and select `Create a new application`.
     - For the `Name` of the application, use `bmon_static`; the `App category` is `Static`; the `App type` is `Static only (no .htaccess)`; enter `static` into the URL field (for the example, the final value in that field reads `https://bmon.ahfctest.webfactional.com/static`). Click the `Save` button to complete the Application setup.
@@ -32,7 +32,7 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 
 * Test progress by going to your website URL (`https://bmon.ahfctest.webfactional.com` in this example) and you should get an "It Worked" page in response.  This may not function immediately, as some time is required for the server to process website configuration.
 
-## Installing the BMON Project and Configuring Django
+## Installing the BMON Project
 
 1. Open an SSH session.
 
@@ -51,6 +51,16 @@ You should now have a `bmon` directory containing the BMON software.
 ```sh
 sed -i "s/myproject/bmon/g" httpd.conf
 ```
+
+## Install Python Packages
+
+---TO DO: Webfaction specific script. Describe overall intent.
+
+The BMON application requires a number of Python code packages that are not installed on the server by default.  To install these packages, first change into the BMON directory, `cd $HOME/webapps/bmon_django/bmon`, and then run the following shell script
+```sh
+./install_packages.sh
+```
+This script can  take a few minutes to complete.  There is some chance the installation process will be killed due to excessive memory usage, and you will receive an email to that effect from Webfaction.  The email will contain a link that will take you to a Webfaction Support ticket.  Inform Webfaction that you are temporarily installing Python packages, and they will temporarily relax the memory limit.
 
 ## Creating the BMON Django Settings File
 
@@ -117,7 +127,6 @@ You can now open http://domain/admin and admire your admin site.
 See also
 If you run into any problems with your new Django application, see [Django Troubleshooting](http://docs.webfaction.com/software/django/troubleshooting.html#django-troubleshooting).
 
-## Install Python Packages
 ## Migrate and Load Initial Data
 ## Cron Jobs
 
