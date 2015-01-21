@@ -42,7 +42,8 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 
 4. Clone the BMON project into this directory by executing:
 ---TO DO: This URL may change if project transferred to AHFC or made public
-```
+
+```sh
 git clone https://github.com/alanmitchell/bmon.git
 ```
 You should now have a `bmon` directory containing the BMON software.
@@ -51,16 +52,17 @@ You should now have a `bmon` directory containing the BMON software.
 ```sh
 sed -i "s/myproject/bmon/g" httpd.conf
 ```
+Alternatively, you can use an editor to replace occurrences of `myproject` with `bmon` in the `httpd.conf` file.
 
 ## Install Python Packages
 
 ---TO DO: Webfaction specific script. Describe overall intent.
 
-The BMON application requires a number of Python code packages that are not installed on the server by default.  To install these packages, first change into the BMON directory, `cd $HOME/webapps/bmon_django/bmon`, and then run the following shell script
+The BMON application requires a number of Python code packages that are not installed on the server by default.  To install these packages, first change into the BMON directory, `cd $HOME/webapps/bmon_django/bmon`, and then run the following shell script that is already installed there:
 ```sh
 ./install_packages.sh
 ```
-This script can  take a few minutes to complete.  There is some chance the installation process will be killed due to excessive memory usage, and you will receive an email to that effect from Webfaction.  The email will contain a link that will take you to a Webfaction Support ticket.  Inform Webfaction that you are temporarily installing Python packages, and they will temporarily relax the memory limit.
+This script can take a few minutes to complete.  There is some chance the installation process will be killed due to excessive memory usage (probably while installing the `pandas` package, and you will receive an email to that effect from Webfaction.  The email will contain a link that will take you to a Webfaction Support ticket.  Inform Webfaction that you are temporarily installing Python packages, and they will temporarily relax the memory limit.
 
 ## Creating the BMON Django Settings File
 
@@ -71,44 +73,13 @@ Django requires a `settings.py` file to provide essential information for runnin
 cp settings_example.py settings.py
 ```
 
-2.  Open `settings.py` in an editor, e.g. `nano settings.py`.  
+2.  Open `settings.py` in an editor, e.g. `nano settings.py`.  Each one of the settings is documented within the file.  Examine and change if necessary the settings that appear before the line:
+```
+# --------- Generally shouldn't need to change anything beyond here ----------
+```
 
-Connecting Django to a Database
+## Create the Django Database and Install Initial Data
 
-Open an SSH session to your account.
-In a text editor, open /home/<username>/webapps/django_app/project/project/settings.py, where django_app is the name of the application as it appears on the control panel and project is the name of Django project (myproject, by default).
-Add a tuple to ADMINS containing your name and your email address. For example, add ('Jane Doe', 'jane@example.com') to the ADMINS tuple.
-In DATABASES, set ENGINE to 'django.db.backends.postgresql_psycopg2'.
-In DATABASES, set NAME and USER to the database name and username you specified in Creating a Database.
-In DATABASES, set PASSWORD to the database user’s password.
-Configuring Django to Find Static Media and Admin Media
-
-While continuing to edit /home/<username>/webapps/django_app/project/project/settings.py:
-
-Django automatically includes your INSTALLED_APPS‘s static files (for example, the files in someapp/static and the Django admin media), but to include additional directories of static files, set STATICFILES_DIRS to a tuple of directory paths. For example:
-STATICFILES_DIRS = (
-    '/path/to/static/files/',
-    '/path/to/other/static/files/',
-)
-Set STATIC_ROOT to '/home/<username>/webapps/static_media_app/' where static_media_app is the name of the static media application.
-Configuring Django to Send Email Messages
-
-While continuing to edit /home/<username>/webapps/django_app/project/project/settings.py:
-
-At the end of the file, add EMAIL_HOST = 'smtp.webfaction.com'.
-At the end of the file, add EMAIL_HOST_USER = 'mailbox_username'.
-At the end of the file, add EMAIL_HOST_PASSWORD = 'mailbox_password'.
-At the end of the file, add DEFAULT_FROM_EMAIL = 'valid_email_address'.
-At the end of the file, add SERVER_EMAIL = 'valid_email_address'.
-Enabling the Django Admin Site
-
-While continuing to edit /home/<username>/webapps/django_app/project/project/settings.py:
-
-Uncomment 'django.contrib.admin' and 'django.contrib.admindocs' to the INSTALLED_APPS tuple.
-Save and close the file.
-Open /home/<username>/webapps/django_app/project/project/urls.py with a text editor.
-Uncomment from django.contrib import admin, admin.autodiscover(), (r'^admin/doc/', include('django.contrib.admindocs.urls')), and (r'^admin/', include(admin.site.urls)),.
-Save and close the file.
 Synchronizing the Database and Storing Static Files
 
 Now, use manage.py to store your static files and synchronize the database.
@@ -127,7 +98,6 @@ You can now open http://domain/admin and admire your admin site.
 See also
 If you run into any problems with your new Django application, see [Django Troubleshooting](http://docs.webfaction.com/software/django/troubleshooting.html#django-troubleshooting).
 
-## Migrate and Load Initial Data
 ## Cron Jobs
 
 ## Time Savers
@@ -142,7 +112,18 @@ alias rsdj='~/webapps/bmon_django/apache2/bin/restart'
 
 The BMON software is continually being upgraded.  In order to update your installation to the latest release, follow these steps:
 
-1. Open an SSH shell session to the server and navigate to the `/home/<username>webapps/bmon_django/bmon` directory (or use the `cddj` alias if you defined one in your `.bashrc` file.)
+1. Open an SSH shell session to the server and move to the `$HOME/webapps/bmon_django/bmon` directory (or use the `cddj` alias if you defined one in your `.bashrc` file.)
+
 2. Execute a `git pull` command to update your local copy of the BMON software to the most recent version.
+
 3. Copy all the static files of the application to the folder where they are served from.  Do this by executing the command `./manage.py collectstatic`.
+
+4. Perform any database modifications required by the upgrade by executing `./manage.py migrate`.
+
+5. Review the `bmon/settings_example.py` file to see if there are any new settings that are not present in your current `bmon/settings.py` file (`settings.py` is not in version control).  You do not need to look beyond the line:
+```
+# ------- Generally shouldn't need to change anything beyond here -------
+```
+If there are new settings required, edit your `bmon/settings.py` file to include the new settings with appropriate values.
+
 4. Restart the Django application by navigating to the Apache bin directory, `/home/<username>/webapps/bmon_django/apache2/bin` and then executing the command `./restart` (or use the `rsdj` alias if you defined one).
