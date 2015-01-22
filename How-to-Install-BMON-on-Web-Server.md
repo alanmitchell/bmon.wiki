@@ -72,7 +72,6 @@ Django requires a `settings.py` file to provide essential information for runnin
 ```sh
 cp settings_example.py settings.py
 ```
-
 2.  Open `settings.py` in an editor, e.g. `nano settings.py`.  Each one of the settings is documented within the file.  Examine and change if necessary the settings that appear before the line:
 ```
 # --------- Generally shouldn't need to change anything beyond here ----------
@@ -86,23 +85,19 @@ cp settings_example.py settings.py
 ```
 ./manage.py migrate
 ```
-
 3.  Some initial data for common sensor units, sensor categories, and a sample building and sensor should be loaded into the database by:
 ```
 ./manage.py loaddata init_data.yaml
 ```
-
 4.  Copy the static files (images, stylesheets, JavaScript files, etc.) into the folder where they will be served by the Static Application you created.  Do this by executing:
 ```
 ./manage.py collectstatic
 ```
-
 5.  In order to use the Admin site for setting sensors and buildings, we need to create an admin user.  To do this, execute:
 ```
 ./manage.py createsuperuser
 ```
 Enter your desired username, email, and password to complete the setup.  The username and password created here will be the credentials needed to log into the Admin site of the BMON site.
-
 6. The final stage of the process is to restart Apache.  Change to Apache’s bin directory by executing `cd $HOME/webapps/bmon_django/apache2/bin`.  Enter `./restart` and press Enter.  You should now be able to view the new BMON site by browsing to the Domain URL that you set up in the initial section of this installation.  You should also be able to access the Admin portion of the site by browsing to `<Domain URL>/admin/` and logging in with the Admin user credentials setup in in step 5 of this section.
 
 7.  If you run into any problems with your new Django application using the Webfaction hosting service, see [Django Troubleshooting](http://docs.webfaction.com/software/django/troubleshooting.html#django-troubleshooting).
