@@ -34,13 +34,13 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 
 ## Installing the BMON Project
 
-1. Open an SSH session.
+* Open an SSH session.
 
-2. Navigate to the Django application directory by entering `cd $HOME/webapps/bmon_django` and pressing Enter.
+* Navigate to the Django application directory by entering `cd $HOME/webapps/bmon_django` and pressing Enter.
 
-3. We first need to remove the sample project that was created when we installed Django.  Enter `rm -rf ./myproject` and press Enter.
+* We first need to remove the sample project that was created when we installed Django.  Enter `rm -rf ./myproject` and press Enter.
 
-4. Clone the BMON project into this directory by executing:
+* Clone the BMON project into this directory by executing:
 ---TO DO: This URL may change if project transferred to AHFC or made public
 
 ```sh
@@ -48,7 +48,7 @@ git clone https://github.com/alanmitchell/bmon.git
 ```
 You should now have a `bmon` directory containing the BMON software.
 
-5. Changes are required so that Django runs this project instead of the `myproject` project you just removed.  Execute the `cd $HOME/webapps/bmon_django/apache2/conf` command to move to that directory.  Then, change all the occurrences of `myproject` to `bmon` in the file `httpd.conf` by executing the following command:
+* Changes are required so that Django runs this project instead of the `myproject` project you just removed.  Execute the `cd $HOME/webapps/bmon_django/apache2/conf` command to move to that directory.  Then, change all the occurrences of `myproject` to `bmon` in the file `httpd.conf` by executing the following command:
 ```sh
 sed -i "s/myproject/bmon/g" httpd.conf
 ```
@@ -68,39 +68,40 @@ This script can take a few minutes to complete.  There is some chance the instal
 
 Django requires a `settings.py` file to provide essential information for running a project.  We will start with a sample settings file and make necessary changes.
 
-1. Move to the `$HOME/webapps/bmon_django/bmon/bmon` directory (yes, the `bmon` folder inside the `bmon` folder) and create a `settings.py` file from the sample located there:
+* Move to the `$HOME/webapps/bmon_django/bmon/bmon` directory (yes, the `bmon` folder inside the `bmon` folder) and create a `settings.py` file from the sample located there:
 ```sh
 cp settings_example.py settings.py
 ```
-2.  Open `settings.py` in an editor, e.g. `nano settings.py`.  Each one of the settings is documented within the file.  Examine and change if necessary the settings that appear before the line:
+* Open `settings.py` in an editor, e.g. `nano settings.py`.  Each one of the settings is documented within the file.  Examine and change if necessary the settings that appear before the line:
 ```
 # --------- Generally shouldn't need to change anything beyond here ----------
 ```
 
 ## Create the Django Database, Install Initial Data, and Prepare Static Files
 
-1. Go to the main project directory `cd $HOME/webapps/bmon_django/bmon` or `cd ..` if you just finished the prior step.
+* Go to the main project directory `cd $HOME/webapps/bmon_django/bmon` or `cd ..` if you just finished the prior step.
 
-2. Create the Django database file by executing:
+* Create the Django database file by executing:
 ```
 ./manage.py migrate
 ```
-3.  Some initial data for common sensor units, sensor categories, and a sample building and sensor should be loaded into the database by:
+* Some initial data for common sensor units, sensor categories, and a sample building and sensor should be loaded into the database by:
 ```
 ./manage.py loaddata init_data.yaml
 ```
-4.  Copy the static files (images, stylesheets, JavaScript files, etc.) into the folder where they will be served by the Static Application you created.  Do this by executing:
+* Copy the static files (images, stylesheets, JavaScript files, etc.) into the folder where they will be served by the Static Application you created.  Do this by executing:
 ```
 ./manage.py collectstatic
 ```
-5.  In order to use the Admin site for setting sensors and buildings, we need to create an admin user.  To do this, execute:
+* In order to use the Admin site for setting sensors and buildings, we need to create an admin user.  To do this, execute:
 ```
 ./manage.py createsuperuser
 ```
 Enter your desired username, email, and password to complete the setup.  The username and password created here will be the credentials needed to log into the Admin site of the BMON site.
-6. The final stage of the process is to restart Apache.  Change to Apache’s bin directory by executing `cd $HOME/webapps/bmon_django/apache2/bin`.  Enter `./restart` and press Enter.  You should now be able to view the new BMON site by browsing to the Domain URL that you set up in the initial section of this installation.  You should also be able to access the Admin portion of the site by browsing to `<Domain URL>/admin/` and logging in with the Admin user credentials setup in in step 5 of this section.
 
-7.  If you run into any problems with your new Django application using the Webfaction hosting service, see [Django Troubleshooting](http://docs.webfaction.com/software/django/troubleshooting.html#django-troubleshooting).
+* The final stage of the process is to restart Apache.  Change to Apache’s bin directory by executing `cd $HOME/webapps/bmon_django/apache2/bin`.  Enter `./restart` and press Enter.  You should now be able to view the new BMON site by browsing to the Domain URL that you set up in the initial section of this installation.  You should also be able to access the Admin portion of the site by browsing to `<Domain URL>/admin/` and logging in with the Admin user credentials setup in in step 5 of this section.
+
+* If you run into any problems with your new Django application using the Webfaction hosting service, see [Django Troubleshooting](http://docs.webfaction.com/software/django/troubleshooting.html#django-troubleshooting).
 
 ## Cron Jobs
 
@@ -116,17 +117,18 @@ alias rsdj='~/webapps/bmon_django/apache2/bin/restart'
 
 The BMON software is continually being upgraded.  In order to update your installation to the latest release, follow these steps:
 
-1. Open an SSH shell session to the server and move to the `$HOME/webapps/bmon_django/bmon` directory (or use the `cddj` alias if you defined one in your `.bashrc` file.)
+* Open an SSH shell session to the server and move to the `$HOME/webapps/bmon_django/bmon` directory (or use the `cddj` alias if you defined one in your `.bashrc` file.)
 
-2. Execute a `git pull` command to update your local copy of the BMON software to the most recent version.
+* Execute a `git pull` command to update your local copy of the BMON software to the most recent version.
 
-3. Copy all the static files of the application to the folder where they are served from.  Do this by executing the command `./manage.py collectstatic`.
+* Copy all the static files of the application to the folder where they are served from.  Do this by executing the command `./manage.py collectstatic`.
 
-4. Perform any database modifications required by the upgrade by executing `./manage.py migrate`.
+* Perform any database modifications required by the upgrade by executing `./manage.py migrate`.
 
-5. Review the `bmon/settings_example.py` file to see if there are any new settings that are not present in your current `bmon/settings.py` file (`settings.py` is not in version control).  You do not need to look beyond the line:
+* Review the `bmon/settings_example.py` file to see if there are any new settings that are not present in your current `bmon/settings.py` file (`settings.py` is not in version control).  You do not need to look beyond the line:
 ```
 # ------- Generally shouldn't need to change anything beyond here -------
 ```
 If there are new settings required, edit your `bmon/settings.py` file to include the new settings with appropriate values.
-6. Restart the Django application by navigating to the Apache bin directory, `/home/<username>/webapps/bmon_django/apache2/bin` and then executing the command `./restart` (or use the `rsdj` alias if you defined one).
+
+* Restart the Django application by navigating to the Apache bin directory, `/home/<username>/webapps/bmon_django/apache2/bin` and then executing the command `./restart` (or use the `rsdj` alias if you defined one).
