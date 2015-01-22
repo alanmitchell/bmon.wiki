@@ -42,15 +42,15 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 
 * Clone the BMON project into this directory by executing:
 ---TO DO: This URL may change if project transferred to AHFC or made public
-        ```sh
+
         git clone https://github.com/alanmitchell/bmon.git
-        ```
+
     You should now have a `bmon` directory containing the BMON software.
 
 * Changes are required so that Django runs this project instead of the `myproject` project you just removed.  Execute the `cd $HOME/webapps/bmon_django/apache2/conf` command to move to that directory.  Then, change all the occurrences of `myproject` to `bmon` in the file `httpd.conf` by executing the following command:
-        ```sh
+
         sed -i "s/myproject/bmon/g" httpd.conf
-        ```
+
     Alternatively, you can use an editor to replace occurrences of `myproject` with `bmon` in the `httpd.conf` file.
 
 ## Install Python Packages
@@ -58,9 +58,9 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 ---TO DO: Webfaction specific script. Describe overall intent.
 
 The BMON application requires a number of Python code packages that are not installed on the server by default.  To install these packages, first change into the BMON directory, `cd $HOME/webapps/bmon_django/bmon`, and then run the following shell script that is already installed there:
-        ```sh
-        ./install_packages.sh
-        ```
+
+    ./install_packages.sh
+
 This script can take a few minutes to complete.  There is some chance the installation process will be killed due to excessive memory usage (probably while installing the `pandas` package, and you will receive an email to that effect from Webfaction.  The email will contain a link that will take you to a Webfaction Support ticket.  Inform Webfaction that you are temporarily installing Python packages, and they will temporarily relax the memory limit.
 
 ## Creating the BMON Django Settings File
@@ -68,13 +68,12 @@ This script can take a few minutes to complete.  There is some chance the instal
 Django requires a `settings.py` file to provide essential information for running a project.  We will start with a sample settings file and make necessary changes.
 
 * Move to the `$HOME/webapps/bmon_django/bmon/bmon` directory (yes, the `bmon` folder inside the `bmon` folder) and create a `settings.py` file from the sample located there:
-        ```sh
+
         cp settings_example.py settings.py
-        ```
+
 * Open `settings.py` in an editor, e.g. `nano settings.py`.  Each one of the settings is documented within the file.  Examine and change if necessary the settings that appear before the line:
-        ```
+
         # --------- Generally shouldn't need to change anything beyond here ----------
-        ```
 
 ## Create the Django Database, Install Initial Data, and Prepare Static Files
 
@@ -107,10 +106,9 @@ Django requires a `settings.py` file to provide essential information for runnin
 ## Time Savers
 
 It is useful, but optional, to define a couple aliases in your `.bashrc` file located in the home directory.  These will allow for quick navigation to the BMON application directory and easy restarting of the Django application:
-```
-alias cddj='cd ~/webapps/bmon_django/bmon'
-alias rsdj='~/webapps/bmon_django/apache2/bin/restart'
-```
+
+    alias cddj='cd ~/webapps/bmon_django/bmon'
+    alias rsdj='~/webapps/bmon_django/apache2/bin/restart'
 
 ## Steps for Upgrading the BMON Software
 
@@ -125,9 +123,9 @@ The BMON software is continually being upgraded.  In order to update your instal
 * Perform any database modifications required by the upgrade by executing `./manage.py migrate`.
 
 * Review the `bmon/settings_example.py` file to see if there are any new settings that are not present in your current `bmon/settings.py` file (`settings.py` is not in version control).  You do not need to look beyond the line:
-        ```
+
         # ------- Generally shouldn't need to change anything beyond here -------
-        ```
+
     If there are new settings required, edit your `bmon/settings.py` file to include the new settings with appropriate values.
 
 * Restart the Django application by navigating to the Apache bin directory, `/home/<username>/webapps/bmon_django/apache2/bin` and then executing the command `./restart` (or use the `rsdj` alias if you defined one).
