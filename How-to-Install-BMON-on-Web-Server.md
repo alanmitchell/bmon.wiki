@@ -81,21 +81,21 @@ Django requires a `settings.py` file to provide essential information for runnin
 * Go to the main project directory `cd $HOME/webapps/bmon_django/bmon` or `cd ..` if you just finished the prior step.
 
 * Create the Django database file by executing:
-        ```
-        ./manage.py migrate
-        ```
+    ```
+    ./manage.py migrate
+    ```
 * Some initial data for common sensor units, sensor categories, and a sample building and sensor should be loaded into the database by:
-        ```
-        ./manage.py loaddata init_data.yaml
-        ```
+    ```
+    ./manage.py loaddata init_data.yaml
+    ```
 * Copy the static files (images, stylesheets, JavaScript files, etc.) into the folder where they will be served by the Static Application you created.  Do this by executing:
-        ```
-        ./manage.py collectstatic
-        ```
+    ```
+    ./manage.py collectstatic
+    ```
 * In order to use the Admin site for setting sensors and buildings, we need to create an admin user.  To do this, execute:
-        ```
-        ./manage.py createsuperuser
-        ```
+    ```
+    ./manage.py createsuperuser
+    ```
     Enter your desired username, email, and password to complete the setup.  The username and password created here will be the credentials needed to log into the Admin site of the BMON site.
 
 * The final stage of the process is to restart Apache.  Change to Apache’s bin directory by executing `cd $HOME/webapps/bmon_django/apache2/bin`.  Enter `./restart` and press Enter.  You should now be able to view the new BMON site by browsing to the Domain URL that you set up in the initial section of this installation.  You should also be able to access the Admin portion of the site by browsing to `<Domain URL>/admin/` and logging in with the Admin user credentials setup in in step 5 of this section.
