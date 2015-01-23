@@ -113,8 +113,6 @@ A few cron jobs are necessary for the BMON application.  To edit the your cronta
     3 0 * * * ~/webapps/bmon_django/bmon/bmsapp/scripts/daily_status.py > /dev/null 2>&1
     49 2 */3 * * ~/webapps/bmon_django/bmon/bmsapp/data/backup.py > /dev/null 2>&1
 
-Note: some of the lines have wrapped to second line above, but you should enter them on one line in the crontab.
-
 The first cron job creates calculated reading values and stores Internet weather data in the reading database every half hour.  The second job creates a daily status line indicating how many sensor readings were stored in the database each day (viewable by browsing to `<Domain URL>/show_log`).  The third cron job creates a backup of the reading database every three days.
 
 ## Time Savers
