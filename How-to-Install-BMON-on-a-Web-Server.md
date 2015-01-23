@@ -1,13 +1,16 @@
-List the skills needed for this installation process.  Somewhere at a higher level of the documentation, describe the three roles of people using this app:
-* IT Administrator (most needed skills: Linux, Django, Git)
-* App Administrator
-* App User
+This document describes how to install the BMON application on a web server.  The specific steps shown here apply to installation on the [Webfaction Hosting Service](https://www.webfaction.com/), which has been used for the first two installations of the BMON application.  The general goals of each step of the installation are also decscribed, so that installation on other hosting providers or a standalone server should be possible.
 
-Instructions for Installing on the [Webfaction Hosting Service](https://www.webfaction.com/).  Point out which sections will be different on different servers.
+The assumption here is that the system will be installed on a server running the Linux operating system, although installation on a Windows server should be possible.  The skills needed for installation are primarily:
 
-[Detailed Documentation from Web Faction](http://docs.webfaction.com/software/django/getting-started.html).
+* Linux command line skills.
+* Some skill with [Python](https://www.python.org/) and the [Django web framework](https://www.djangoproject.com/) would be helpful but probably not necessary.  If you are not using the Webfaction hosting service, more Django and Python skills will be required, as the step-by-step instructions below will need to be modified.
+* Some knowledge of the [Git version control system](http://git-scm.com/) would be helpful.
 
 ## Create the Website and Install the Django Application
+
+The BMON application needs to have Django 1.7.x and Python 2.7.x installed.  On the Webfaction hosting service, Python 2.7 is already installed, so none of the steps below perform that task.  If installing on a system without Python 2.7, you will first need to install Python.  The rest of the steps below install Django 1.7.3, and configure the server to use Django to serve requests being made on the Domain you will use for the BMON application.
+
+The steps in this section are patterned after the general [Webfaction documentation for installing Django](http://docs.webfaction.com/software/django/getting-started.html).
 
 * Log into the Webfaction Control Panel and click `DOMAINS/WEBSITES` from the menu bar.
 
@@ -22,7 +25,7 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 * Click the `Add an application` button and select `Create a new application`.
     - For the `Name` of the application, use `bmon_django`; the `App category` is `Django`; the `App type` is a Django release of 1.7.3 or greater, paired with Python 2.7.  (BMON does not work with Django versions prior to 1.7). Also, the BMON app does not support Python 3.x. Leave other fields at their default values.  Click the `Save` button to complete the Application setup.
 
-* Now we need to create another application to serve static files such as JavaScript files, stylesheets, and images.  As before, click the `Add an application` button and select `Create a new application`.
+* Now we need to create another application to serve static files for the BMON application such as JavaScript files, stylesheets, and images.  As before, click the `Add an application` button and select `Create a new application`.
     - For the `Name` of the application, use `bmon_static`; the `App category` is `Static`; the `App type` is `Static only (no .htaccess)`; enter `static` into the URL field (for the example, the final value in that field reads `https://bmon.ahfctest.webfactional.com/static`). Click the `Save` button to complete the Application setup.
 
 * The website configuration is now complete.  The website screen in this example looks like:
@@ -34,14 +37,15 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 
 ## Installing the BMON Project
 
-* Open an SSH session.
+In this step, the Python code for the BMON project is installed and connected to the Django application.
+
+* Open an SSH session to the web host.
 
 * Navigate to the Django application directory by entering `cd $HOME/webapps/bmon_django` and pressing Enter.
 
 * We first need to remove the sample project that was created when we installed Django.  Enter `rm -rf ./myproject` and press Enter.
 
 * Clone the BMON project into this directory by executing:
----TO DO: This URL may change if project transferred to AHFC or made public
 
         git clone https://github.com/alanmitchell/bmon.git
 
@@ -55,9 +59,9 @@ Instructions for Installing on the [Webfaction Hosting Service](https://www.webf
 
 ## Install Python Packages
 
----TO DO: Webfaction specific script. Describe overall intent.
+The BMON application uses some code libraries that do not come with Python.  In this section, these libraries will be installed with a special script that works with the Webfaction hosting service.  If you are using a different service, look at the contents of the `install_packages.sh` script and the `requirements.txt` file located in the `$HOME/webapps/bmon_django/bmon` directory to see which Python packages are required, and then install as appropriate for your system.
 
-The BMON application requires a number of Python code packages that are not installed on the server by default.  To install these packages, first change into the BMON directory, `cd $HOME/webapps/bmon_django/bmon`, and then run the following shell script that is already installed there:
+For installing on Webfaction, first change into the BMON directory, `cd $HOME/webapps/bmon_django/bmon`, and then run the following shell script that is in that directory:
 
     ./install_packages.sh
 
@@ -97,11 +101,21 @@ Django requires a `settings.py` file to provide essential information for runnin
 
     Enter your desired username, email, and password to complete the setup.  The username and password created here will be the credentials needed to log into the Admin site of the BMON site.
 
-* The final stage of the process is to restart Apache.  Change to Apache’s bin directory by executing `cd $HOME/webapps/bmon_django/apache2/bin`.  Enter `./restart` and press Enter.  You should now be able to view the new BMON site by browsing to the Domain URL that you set up in the initial section of this installation.  You should also be able to access the Admin portion of the site by browsing to `<Domain URL>/admin/` and logging in with the Admin user credentials setup in in step 5 of this section.
+* The final stage of the process is to restart the Apache web server.  Change to Apache’s bin directory by executing `cd $HOME/webapps/bmon_django/apache2/bin`.  Enter `./restart` and press Enter.  You should now be able to view the new BMON site by browsing to the Domain URL that you set up in the initial section of this installation.  You should also be able to access the Admin portion of the site by browsing to `<Domain URL>/admin/` and logging in with the Admin user credentials setup in in step 5 of this section.
 
 * If you run into any problems with your new Django application using the Webfaction hosting service, see [Django Troubleshooting](http://docs.webfaction.com/software/django/troubleshooting.html#django-troubleshooting).
 
 ## Cron Jobs
+
+A few cron jobs are necessary for the BMON application.  To edit the your crontab file, execute `crontab -e`.  Then, add the following lines to the file:
+
+    15,45 * * * * ~/webapps/bmon_django/bmon/bmsapp/scripts/calc_readings.py > /dev/null 2>&1
+    3 0 * * * ~/webapps/bmon_django/bmon/bmsapp/scripts/daily_status.py > /dev/null 2>&1
+    49 2 */3 * * ~/webapps/bmon_django/bmon/bmsapp/data/backup.py > /dev/null 2>&1
+
+Note: some of the lines have wrapped to second line above, but you should enter them on one line in the crontab.
+
+The first cron job creates calculated reading values and stores Internet weather data in the reading database every half hour.  The second job creates a daily status line indicating how many sensor readings were stored in the database each day (viewable by browsing to `<Domain URL>/show_log`).  The third cron job creates a backup of the reading database every three days.
 
 ## Time Savers
 
@@ -131,4 +145,7 @@ The BMON software is continually being upgraded.  In order to update your instal
 * Restart the Django application by navigating to the Apache bin directory, `/home/<username>/webapps/bmon_django/apache2/bin` and then executing the command `./restart` (or use the `rsdj` alias if you defined one).
 
 ## Next Step: Add Buildings and Sensors
+
+The next step for configuring the BMON system is to use the Admin interface available at `<Domain URL>/admin/` to enter buildings and sensors into the system.  See documentation at XXXX for further explanation.
+
 
