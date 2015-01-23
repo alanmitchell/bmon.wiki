@@ -14,9 +14,9 @@ The steps in this section are patterned after the general [Webfaction documentat
 
 * Log into the Webfaction Control Panel and click `DOMAINS/WEBSITES` from the menu bar.
 
-* Click the button `Add new website`
+* Click the button `Add new website`.
 
-* In the `Name` field, type in `bmon`
+* In the `Name` field, type in `bmon`.
 
 * It is highly recommended that an Encrypted website (https) be created, because the BMON application utilizes a password-protected log in screen for adminstrative access to the application.  Those passwords will travel the Internet encrypted if an https site is used.  Select `Encrypted website (https)`.  You will need to install an SSL certificate in order for users to not receive a security warning when they access the site.  For the Webfaction host, [see their SSL documentation](http://docs.webfaction.com/user-guide/websites.html#secure-sites-https).
 
