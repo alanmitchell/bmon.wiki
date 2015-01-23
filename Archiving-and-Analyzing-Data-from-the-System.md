@@ -6,7 +6,7 @@ A cron job entry is set up to periodically back that file up into the directory 
 
 Any ad hoc analysis of the data can be done by simply copying the SQLite data file or one of the backed up versions of the data file onto a separate system for analysis.  A number of client applications are available to display and query SQLite database data.  Most programming and scripting languages have drivers for accessing SQLite data.  So, there are many tools available to analyze the data.
 
-The data structure within the SQLite database is simple.  The data from each sensor occupies its own table. The name of the table is the "Sensor ID" that is entered in the Admin interface for the Building Monitoring System.  For example, for Monnit Wireless Sensors, the sensor ID is the Monnit ID, e.g. "27613". (When using SQL statements to query the data, table names that are numeric, such as "27613" should be enclosed in square brackets, e.g. `[27613]`, in order for proper execution of the SQL statement.)
+The data structure within the SQLite database is simple.  The data from each sensor occupies its own table. The name of the table is the `Sensor ID` that is entered in the Admin interface for the Building Monitoring System.  For example, for Monnit Wireless Sensors, the sensor ID is the Monnit ID, e.g. `27613`. (When using SQL statements to query the data, table names that are numeric, such as `27613` should be enclosed in square brackets, e.g. `[27613]`, in order for proper execution of the SQL statement.)
 
 Each sensor table has two fields: 
 
