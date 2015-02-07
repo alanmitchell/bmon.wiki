@@ -17,10 +17,20 @@ Our analysis indicates that the monitoring web application with its existing con
 
 ## Detailed Simulation Results
 
-The graph below presents the important data collected in the performance simulation.
+The graph below presents the important data collected in the performance simulation.  This graph shows the results of simulating the large 100 building system described above.
 [[images/perform_sim.png]]
 
+The vertical axis of the graph shows the amount of time required to return the data necessary for the test chart, which is a chart that graphs three sensors across one year, averaging values into weekly intervals.  The test configuration attempts to reduce the impact of the data transmission speed between the user and server, since the important parameters being measured in this simulation are related to server performance, not network speed.  The units of the axis are the average time required by the server to respond to this request in seconds.
 
+The horizontal axis of the graph shows the current load on the server due to sensor readings being posted to the database.  The units are sensor readings posted to the database per second.
+
+Each point on the graph represents the results from one test. To perform the test, the simulation system started posting sensor readings to the database at a particular rate.  Then, the test chart was requested from the server.  The chart was requested 10 times, and response time of the server was averaged across these 10 requests.  The graph plots the average response time for the chart request against measured sensor posting rate that occurred.  The simulation system was programmed to pause for 25 seconds and then repeat the test, generating a new point on the plot.  The test continued for multiple hours.
+
+The sensor reading posting rate was varied across these various tests to determine how much the chart reponse time was affected by the rate of sensor readings flowing into the server.  As the chart shows, reponse time does slow down (the time becomes larger) as the sensor posting rate becomes larger.  However, even at relatively high posting rates of 25 readings per second, the response time averages about 0.8 seconds, only about 0.26 seconds slower than the response times on the current AHFC system.  This current response time is indicated on the graph at the horizontal dashed line.
+
+The vertical shaded band on the graph shows the expected sensor posting rate from a system that consists of 100 buildings.  The response time that occurs when the posting rate is within this range is just slightly above the current response time of the AHFC monitoring system, indicating that little impact should be noticed as the current system grows.  The graph also shows that the monitoring system is able to accept much higher posting rates than those expected from 100 buildings.
+
+The graph shows a few outlier points where the response time substantially exceeds normal values.  This test is conducted on a web server that is shared across many users.  So activities on the sites of those users and activities by the administrator of the server probably explains these anomalies.
 
 Backup takes 12 minutes.
 
