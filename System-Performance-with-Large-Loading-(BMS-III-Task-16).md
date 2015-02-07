@@ -41,7 +41,7 @@ To perform this simulation, a new standard web hosting account was set up on the
     100 GB Storage space
     512 MB Application Memory
 
-although these values have increased over time without an associated price increase.  The CPUs on one serve are quad-core 3.4 GHz Intel Xeon processors.  The Linux-reported load values while this simulation occurred averaged about 2.6, a value typical for Webfaction servers.
+although these values have increased over time without an associated price increase.  The CPUs on one server are quad-core 3.4 GHz Intel Xeon processors.  The Linux-reported load values while this simulation occurred averaged about 2.6, a value typical for Webfaction servers.
 
 Chart queries and sensor reading posts were executed from a separate server in the same server farm.  By using a neighboring machine, data transmission times were minimal causing the experiment to measure server performance, not network performance.
 
