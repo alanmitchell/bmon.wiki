@@ -29,6 +29,7 @@ The steps in this section are patterned after the general [Webfaction documentat
     - For the `Name` of the application, use `bmon_static`; the `App category` is `Static`; the `App type` is `Static only (no .htaccess)`; enter `static` into the URL field (for the example, the final value in that field reads `https://bmon.ahfctest.webfactional.com/static`). Click the `Save` button to complete the Application setup.
 
 * The website configuration is now complete.  The website screen in this example looks like:
+
 [[images/website_create.png]]
 
 * The click the `Save` button on the website screen to complete the application setup.
