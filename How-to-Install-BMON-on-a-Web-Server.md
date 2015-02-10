@@ -1,6 +1,6 @@
 This document describes how to install the BMON application on a web server.  The specific steps shown here apply to installation on the [Webfaction Hosting Service](https://www.webfaction.com/), which has been used for the first two installations of the BMON application.  The general goals of each step of the installation are also decscribed, to assist installation on other hosting providers or a standalone server.
 
-The assumption here is that the system will be installed on a server running the Linux operating system, although installation on a Windows server is also possible.  The skills needed for installation are primarily:
+The assumption here is that the system will be installed on a server running the Linux operating system, although installation on a Windows server is also possible (the `backup_db()` method in [bmsdata.py](https://github.com/alanmitchell/bmon/blob/master/bmsapp/readingdb/bmsdata.py) file uses the `gzip` Linux utility, which can be installed on Windows through use of Cygwin).  The skills needed for installation are primarily:
 
 * Linux command line skills.
 * Some skill with [Python](https://www.python.org/) and the [Django web framework](https://www.djangoproject.com/) would be helpful but probably not necessary.  If you are not using the Webfaction hosting service, more Django and Python skills will be required, as the step-by-step instructions below will need to be modified.
@@ -146,5 +146,4 @@ The BMON software is continually being upgraded.  In order to update your instal
 ## Next Step: Add Buildings and Sensors
 
 The next step for configuring the BMON system is to use the Admin interface available at `<Domain URL>/admin/` to enter buildings and sensors into the system.  See documentation at XXXX for further explanation.
-
 
