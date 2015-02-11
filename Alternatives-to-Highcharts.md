@@ -12,4 +12,4 @@ A number of comments on JavaScript charting packages at: https://news.ycombinato
 
 [A list of JavaScript Charting Packages](http://www.sitepoint.com/top-10-jquery-graphs/)
 
-Potential Replacement for HighStock: [dygraphs](http://dygraphs.com/)
+Potential Replacement for HighStock: [dygraphs](http://dygraphs.com/).  Handles very large data sets but has somewhat cumbersome handling of multiple series with differing X-axis values (like the wireless sensor data).
