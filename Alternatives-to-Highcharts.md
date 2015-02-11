@@ -9,3 +9,5 @@ A number of comments on JavaScript charting packages at: https://news.ycombinato
 * [gRaphaël](http://g.raphaeljs.com/)
 * [YUI charts](http://yuilibrary.com/yui/docs/charts/)
 * [Polychart.js](http://polychartjs.com/)
+
+[A list of JavaScript Charting Packages](http://www.sitepoint.com/top-10-jquery-graphs/)
