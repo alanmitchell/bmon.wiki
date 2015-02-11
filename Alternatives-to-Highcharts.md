@@ -11,3 +11,5 @@ A number of comments on JavaScript charting packages at: https://news.ycombinato
 * [Polychart.js](http://polychartjs.com/)
 
 [A list of JavaScript Charting Packages](http://www.sitepoint.com/top-10-jquery-graphs/)
+
+Potential Replacement for HighStock: [dygraphs](http://dygraphs.com/)
