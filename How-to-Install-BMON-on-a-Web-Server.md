@@ -143,6 +143,10 @@ The BMON software is continually being upgraded.  In order to update your instal
 
 * Restart the Django application by navigating to the Apache bin directory, `/home/<username>/webapps/bmon_django/apache2/bin` and then executing the command `./restart` (or use the `rsdj` alias if you defined one).
 
+## Maintaining the Sensor Reading Database
+
+The sensor readings posted to the BMON system are stored in a SQLite database dedicated to that purpose.  Occasionally, maintenance operations, outlier removal, data archival and other database tasks need to be performed.  One approach is to open a secure shell connection (SSH) to the web server and use the `sqlite3` command line tool to manipulate the database.  Alternatively, a web-based database administration tool can be installed onto the server, so that manual database operations can be performed through a web interface.  One such tool is [phpLiteAdmin](https://code.google.com/p/phpliteadmin/).  The tool allows viewing the sensor data, executing SQL statements, and exporting sensor reading tables.  Installation of the tool is straight-forward and documented on the web page link above.  When using the Webfaction hosting service, installation of the `Static/CGI/PHP` application is required to run the phpLiteAdmin tool, as this tool is a PHP web application.
+
 ## Next Step: Add Buildings and Sensors
 
 The next step for configuring the BMON system is to use the Admin interface available at `<Domain URL>/admin/` to enter buildings and sensors into the system.  See documentation at XXXX for further explanation.
