@@ -114,7 +114,7 @@ One cron jobs is necessary for the BMON application.  To edit the your crontab f
 
 This cron job:
 * creates calculated reading values and stores Internet weather data in the reading database every half hour,
-* creates a daily status line indicating how many sensor readings were stored in the database each day (viewable by browsing to `<Domain URL>/show_log`), and
+* creates a daily status line in the log file indicating how many sensor readings were stored in the database during the past day (viewable by browsing to `<Domain URL>/show_log`), and
 * creates a backup of the reading database every three days.
 
 ## Time Savers
