@@ -3,7 +3,7 @@ This document describes how to install the BMON application on a web server.  Th
 The assumption here is that the system will be installed on a server running the Linux operating system, although installation on a Windows server is also possible (the `backup_db()` method in the [bmsdata.py](https://github.com/alanmitchell/bmon/blob/master/bmsapp/readingdb/bmsdata.py) file uses the `gzip` Linux utility, which can be installed on Windows through use of Cygwin).  The skills needed for installation are primarily:
 
 * Linux command line skills.
-* Some skill with [Python](https://www.python.org/) and the [Django web framework](https://www.djangoproject.com/) would be helpful but probably not necessary.  If you are not using the Webfaction hosting service, more Django and Python skills will be required, as the step-by-step instructions below will need to be modified.
+* Some skill with [Python](https://www.python.org/) and the [Django web framework](https://www.djangoproject.com/) would be helpful, as the BMON application is a Python application built using the Django web framework. If you are using the Wefaction hosting services, these skills are not absolutely necessary, as step-by-step installation instructions for that hosting service are given below.  If you are *not* using the Webfaction hosting service, more Django and Python skills will be required, as the instructions below will need to be modified.
 * Some knowledge of the [Git version control system](http://git-scm.com/) would be helpful.
 
 ## Create the Website and Install the Django Application
@@ -35,6 +35,11 @@ The steps in this section are patterned after the general [Webfaction documentat
 * The click the `Save` button on the website screen to complete the application setup.
 
 * Test progress by going to your website URL (`https://bmon.ahfctest.webfactional.com` in this example) and you should get an "It Worked" page in response.  This may not function immediately, as some time is required for the server to process website configuration.
+
+## Set Up Email on the Web Server
+
+The BMON application has the ability to send out notifications when sensor values are outside of normal ranges.  In order to do this, BMON needs the ability to send emails.  For the Webfaction hosting service, email setup is describe on [this page](http://docs.webfaction.com/user-guide/email.html#sending-mail-to-a-script).  The minimum requirements for the BMON application are to set up one mailbox and one email address on the Webfaction system.  For example, with a Webfaction user account name of `ahfc`, you 
+could set a mailbox with the name of `ahfc` and an email address of `monitoring@ahfc.webfactional.com`.  In a subsequent section, the mailbox name and password and the email address will be needed for entry in the BMON Django settings file.
 
 ## Installing the BMON Project
 
