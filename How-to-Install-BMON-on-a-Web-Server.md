@@ -122,6 +122,16 @@ This cron job:
 * creates a daily status line in the log file indicating how many sensor readings were stored in the database during the past day (viewable by browsing to `<Domain URL>/show_log`), and
 * creates a backup of the reading database every three days.
 
+## Redirecting HTTP to HTTPS
+
+If you want to automatically redirect users who browse to the unsecured HTTP domain name for your site, you can set up HTTP to HTTPS redirection.  For the Webfaction hosting service, this process is [described on this page](http://docs.webfaction.com/software/static.html#static-redirecting-from-http-to-https).  **However**, it is important to modify the `.htaccess` lines to the following:
+
+    RewriteEngine On
+    RewriteCond %{HTTP:X-Forwarded-SSL} !on
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,NE,L]
+
+The `NE` parameter on the last line ensures that the redirection does not distort certain query strings that may appear in the URLs.
+
 ## Time Savers
 
 It is useful, but optional, to define a couple aliases in your `.bashrc` file located in the home directory.  These will allow for quick navigation to the BMON application directory and easy restarting of the Django application:
