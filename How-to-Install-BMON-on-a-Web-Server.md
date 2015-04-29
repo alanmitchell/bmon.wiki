@@ -113,7 +113,7 @@ Django requires a `settings.py` file to provide essential information for runnin
 
 ## Cron Jobs
 
-One cron jobs is necessary for the BMON application.  To edit the your crontab file, execute `crontab -e`.  Then, add the following line to the file:
+One cron job is necessary for the BMON application.  To edit the your crontab file, execute `crontab -e`.  Then, add the following line to the file:
 
     */5 * * * * ~/webapps/bmon_django/bmon/manage.py runscript main_cron > /dev/null 2>&1
 
