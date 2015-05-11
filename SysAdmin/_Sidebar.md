@@ -1,4 +1,4 @@
-#[[Home|Home]] > System Administrators
+#[[Home|Home]] > [[System Administrators|System Administrator Introduction]]
 
 ##[[BMON Installation|How to Install BMON on a Web Server]]
 

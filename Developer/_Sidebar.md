@@ -1,3 +1,3 @@
-#[[Home|Home]] > Developers
+#[[Home|Home]] > [[Developers|Developer Introduction]]
 
-##[[Alernatives to Highcharts]]
+##[[Alternatives to Highcharts]]
