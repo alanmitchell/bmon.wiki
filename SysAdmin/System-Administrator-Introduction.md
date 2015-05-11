@@ -1,1 +1,1 @@
-# System Administrator Introduction
+System Administrator Introduction
