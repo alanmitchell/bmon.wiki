@@ -8,7 +8,7 @@ Adding sensors and general configuration of BMON occur through the *Admin* inter
 
 Once logged in, the following screen should appear; click the *Buildings* link as shown to access the part of the Admin interface that allows you to configure buildings.
 
-[[images/main_scr_add_bldg.png|align=center]]
+[[images/main_scr_add_bldg.png|align=right]]
 
 Once in the Buildings section of the Admin interface, you will see the list of buildings that have already been entered into the system.  If the system is new, only the Sample Building will be shown.  In the screenshot below, a number of buildings have already been configured.  As the image shows, click the *Add building* button to add another building.
 
