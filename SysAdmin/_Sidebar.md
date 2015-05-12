@@ -1,7 +1,9 @@
-#[[Home|Home]] > [[System Administrators|System Administrator Introduction]]
+##[[Home|Home]] > [[System Administrators|System Administrator Introduction]]
 
-##[[BMON Installation|How to Install BMON on a Web Server]]
+- [[BMON Installation|How to Install BMON on a Web Server]]
 
-##[[Archiving Data|Archiving and Analyzing Data from the System]]
+- [[Add Buildings & Sensors|Adding Buildings and Sensors]]
 
-##[[System Capacity|System Performance with High Loading]]
+- [[Archiving Data|Archiving and Analyzing Data from the System]]
+
+- [[System Capacity|System Performance with High Loading]]
