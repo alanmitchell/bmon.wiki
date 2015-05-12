@@ -108,9 +108,43 @@ Finally, enter a `Sort order` for this sensor, which will be used to order the s
 
 In some situations, it makes sense to associate a Sensor with multiple buildings.  An example would be an outdoor temperature sensor that is near to multiple buildings.  Seeing the temperature value when viewing each building is useful.  To associate the Sensor with another building, click the `Add another Bldg to sensor` link that you see at the bottom of the above image.  An additional row of inputs will appear allowing you add another building association.
 
+Note that you also can set up associations between Sensors and Buildings by going to the Edit screen for a particular building, and midway down that screen is an area where sensors can be selected and associated with the Building.  Linking Sensors and Buildings can be done either on the Sensor edit screen or the Building edit screen; they are equivalent.
+
 Below the `Bldg to Sensors` inputs are inputs related to [[Sensor Alerts]].  Please see the [[Sensor Alerts]] document to learn how to setup notifications that will be sent out via Text or Email if this sensor reads outside of a normal range of values.
 
-To Save the input values you have just entered for this Sensor, click one of the Save buttons a the bottom of the screen:
+To Save the input values you have just entered for this Sensor, click one of the Save buttons at the bottom right of the screen:
 
 [[images/save_add_buttons.png]]
+
+## Filtering the List of Sensors
+
+The full sensor list for the BMON system can become quite long, making it difficult to find a particular sensor to edit.  However, a Filter feature is available to improve this situation.  When you are on the main Sensor screen, there is a Filter box present at the right side of the screen:
+
+[[images/sensor_filter.png]]
+
+By clicking on one of the Building names, you will filter the Sensor list down to just sensors associated with that building.  There is also a Filter available to just show Calculated Fields or non-Calculated sensors.
+
+## Deleting Sensors, Building Associations, and Alerts
+
+If you want to delete one or more sensors from the system, you can do so from the main Sensor screen:
+
+[[images/delete_sensors_list.png]]
+
+Check the box next to the sensors to delete, select `Delete selected sensors` from the `Action` dropdown, and then click the `Go` button.
+
+You can also delete an entire sensor while your are one the Editing screen for that sensor.  Click the `Delete` button in the lower left corner of the screen:
+
+[[images/delete_sensor.png]]
+
+When you need to delete an association that you have set up between a Sensor and a Building, you need to go to the edit screen for the Sensor and perform the following steps:
+
+[[images/delete_association.png]]
+
+Do not use the red Delete button in the lower left corner of the screen as that will delete the entire sensor, not just the association between the sensor and the building.  This same general approach is used when deleting other list items like Alerts--check the Delete box for the Alert and then click the Save button for the Sensor.
+
+
+
+
+
+
 
