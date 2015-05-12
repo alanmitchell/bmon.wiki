@@ -70,7 +70,7 @@ Here are the key inputs for configuring a new sensor:
 
 An example of a Monnit Sensor ID is `29938`.  If the sensor is a 1-wire temperature sensor attached to a Mini-Monitor, the ID is the 1-wire ID for the sensor, such as `28.7CED4B050000`.  If this "sensor" is actually a calculated field or a value retrieved from an Internet weather service, you must create an ID that is not in use by any other sensor.  The ID can contain numbers and letters and cannot be more than 30 characters long.  An example of such as ID is `anc_merril_temp` (Anchorage Merril Field temperature).
 
-**Title:**  The Title input is the descriptive name of the sensor and is the name displayed to users of the system.  An example is "Boiler Supply Temp".  The Title must be 50 characters or less.  You do not need to include the building name in the Title, as that will be displayed separately.
+**Title:**  The Title input is the descriptive name of the sensor and is the name displayed to users of the system.  An example is `Boiler Supply Temp`.  The Title must be 50 characters or less.  You do not need to include the building name in the Title, as that will be displayed separately.
 
 **Unit:**  Select the units for this sensor's values, such as `temperature: deg F`.  A number of different Unit types are available, but you can easily add others by clicking the green plus symbol to the right of the dropdown box.  When adding a new Unit, you are asked for the `Unit Label`  (deg F in the above example) and the `Measurement Type` (temperature in the above example).  Any Units you add will be permanently available for other sensors.
 
@@ -85,3 +85,13 @@ As another example, let's say that you know that a temperature sensor is reading
     val - 1.5
 
 There are more complicated uses of this input.  For example pulse counter sensor values can be converted to engineering units like `kW` or `Btu/hr` through use of a Transform Function.  Read about these [[uses here|Transform Functions]].  This input is also used for [[Calculated Fields]].
+
+**Function Parameters in YAML form:**  For the more sophisticated uses of [[Transform Functions]] and [[Calculated Fields]], extra information is sometimes needed and entered here.  Refer to those documents for more information.  For simple sensors, this input should be left blank.
+
+**Calculation order:**  This input is used with [[Calculated Fields]] and affects which calculations are done first.  For normal sensors or calculated fields where calculation order does not matter, the default value of 0 should be used.
+
+**Formatting Function Name:**  Sensors always report there values as numbers.  Sometimes these numbers really represent a state that is better displayed as a word or phrase.  For example, the alarm contacts on a Boiler will report a value of 1 when the Boiler has alarmed or gone off line and will report a 0 when the boiler is functioning properly.  It is more informative to see those values as "Alarm" and "OK".  This input can be used to provide this formatting.  There are number of functions available to convert reported values into more readable phrases.  Some of the most commonly used ones are:
+
+- **`alarm_formatter`**: Displays a 0 as `OK` and anything else as `Alarm`.  To use this function, simply type `alarm_formatter` into the `Formatting Function Name` input box.
+- **`on_off_formatter`**: Converts a 0 into `Off` and a 1 to `On`.
+- There are a number of special status codes reported by the Burnham Alpine Boilers and the AERCO boilers, which are monitored by the "Mini-Monitor" setups.  These status codes have special formatting functions that are described in the Mini-Monitor documentation.
