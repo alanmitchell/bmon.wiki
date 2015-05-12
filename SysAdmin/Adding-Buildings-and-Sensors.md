@@ -45,3 +45,29 @@ There are a couple more Input sections beyond these essential inputs. The one la
 After completing the essential inputs discussed above, Save the new building by clicking either the `Save` button or the `Save and add another` button (if you want to add another building).  These buttons are found in the lower right corner of the screen and look like:
 
 [[images/save_add_buttons.png]]
+
+## Adding Sensors
+
+This section describes how to add sensors into the BMON system.  If you just finished adding a building, you first need to return to the Home screen of the Admin interface by clicking the `Home` link in the upper left corner:
+
+[[images/return_home.png]]
+
+Once back to the main Home screen, click the `Sensors` link to add or edit sensors:
+
+[[images/main_scr_config_sensor.png]]
+
+And then to add a new Sensor, use the button in the upper right:
+
+[[images/add_sensor.png]]
+
+Here are the key inputs for configuring a new sensor:
+
+[[images/sensor_edit.png]]
+
+**Monnit Sensor ID, or Calculate Field ID:**  Each sensor that posts its data to the BMON system needs to have a unique ID, which is entered here.  For Monnit wireless sensors, the ID is the Monnit Sensor ID found on the label attached to the sensor:
+
+[[images/monnit_id.png]]
+
+An example of a Monnit Sensor ID is `29938`.  If the sensor is a 1-wire temperature sensor attached to a Mini-Monitor, the ID is the 1-wire ID for the sensor, such as `28.7CED4B050000`.  If this "sensor" is actually a calculated field or a value retrieved from an Internet weather service, you must create an ID that is not in use by any other sensor.  The ID can contain numbers and letters and cannot be more than 30 characters long.
+
+**Title:**  The Title input is the descriptive name of the sensor and is the name displayed to users of the system.  An example is "Boiler Supply Temp".  The Title must be 50 characters or less.  You do not need to include the building name in the Title, as that will be displayed separately.
