@@ -95,3 +95,22 @@ There are more complicated uses of this input.  For example pulse counter sensor
 - **`alarm_formatter`**: Displays a 0 as `OK` and anything else as `Alarm`.  To use this function, simply type `alarm_formatter` into the `Formatting Function Name` input box.
 - **`on_off_formatter`**: Converts a 0 into `Off` and a 1 to `On`.
 - There are a number of special status codes reported by the Burnham Alpine Boilers and the AERCO boilers, which are monitored by the "Mini-Monitor" setups.  These status codes have special formatting functions that are described in the Mini-Monitor documentation.
+
+---
+
+Once these key inputs have been filled out for the Sensor, you can associate the sensor with a Building (or multiple buildings).  To do this, you use the inputs that appear just below those described above:
+
+[[images/bldg_to_sensor.png]]
+
+First, select the Building from the dropdown box (`AHFC Headquarters` in the example above).  Next, sensors are grouped into categories for a more organized display.  Choose a Sensor Group from the dropdown (`Domestic Hot Water` in the example above).  If a sensible Sensor Group is not available, you can add one by clicking the green plus symbol to the right of the dropdown; just supply a `Title` for the new Sensor Group and a `Sort Order` value that will be used to order your new Sensor Group relative to the other groups used for this building.
+
+Finally, enter a `Sort order` for this sensor, which will be used to order the sensor within the Sensor Group.  Leaving space between your Sort order values (e.g. 10, 20, 30, etc.) makes sense so a future sensor can be fit in between existing sensors.
+
+In some situations, it makes sense to associate a Sensor with multiple buildings.  An example would be an outdoor temperature sensor that is near to multiple buildings.  Seeing the temperature value when viewing each building is useful.  To associate the Sensor with another building, click the `Add another Bldg to sensor` link that you see at the bottom of the above image.  An additional row of inputs will appear allowing you add another building association.
+
+Below the `Bldg to Sensors` inputs are inputs related to [[Sensor Alerts]].  Please see the [[Sensor Alerts]] document to learn how to setup notifications that will be sent out via Text or Email if this sensor reads outside of a normal range of values.
+
+To Save the input values you have just entered for this Sensor, click one of the Save buttons a the bottom of the screen:
+
+[[images/save_add_buttons.png]]
+
