@@ -6,6 +6,8 @@
 
 - [[Sensor Alerts]]
 
+- [[Creating a Dashboard]]
+
 - [[Archiving Data|Archiving and Analyzing Data from the System]]
 
 - [[System Capacity|System Performance with High Loading]]

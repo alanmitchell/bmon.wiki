@@ -39,3 +39,9 @@ Here is a more complicated schedule:
     Tu, Th : 6:30p - 7p, 8p - 9:45p
 
 The input allows for multiple lines of entry, each line being a different set of occupied periods.  Days are separated from time ranges with a colon.  Days can be abbreviated or spelled out.  Day ranges like `Mon-Fri` are valid, or individual days can be separated by commas, like `M, W, F`.  Start and end times are separated by a `-`, and multiple time ranges can be separated by a comma as shown in the prior example.
+
+There are a couple more Input sections beyond these essential inputs. The one labeled "Bldg to sensors" is used to associate particular sensors with this building.  These inputs will be discussed in the Adding Sensors section. Another input section is "Dashboard items".  These inputs will be discussed in the [[Creating a Dashboard]] document.
+
+After completing the essential inputs discussed above, Save the new building by clicking either the `Save` button or the `Save and add another` button (if you want to add another building).  These buttons are found in the lower right corner of the screen and look like:
+
+[[images/save_add_buttons.png]]
