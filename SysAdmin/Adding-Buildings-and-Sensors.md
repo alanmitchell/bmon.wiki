@@ -2,7 +2,7 @@ To start using the BMON system, Sensors and Buildings must be added to the syste
 
 ## Logging into BMON's Admin Interface
 
-Adding sensors and general configuration of BMON occur through the *Admin* interface.  To access the Admin interface, navigate to `<site URL>/admin/` in your browser; for the AHFC BMON system, that URL is [[https://bms.ahfc.us/admin/]].  Once there, you will be presented with a Log In page.  During installation of BMON on the web server, a *super user* account was created; that username and password can be used to intially log into the system.  After the logging in as the superuser, you can create additional Users that can access the Admin interface, each with a different username, password, and editing privileges.  These new Users are created in the *Users* section of the Admin interface.
+Adding sensors and general configuration of BMON occur through the *Admin* interface.  To access the Admin interface, navigate to `<site URL>/admin/` in your browser; for the AHFC BMON system, that URL is [[https://bms.ahfc.us/admin/]].  Once there, you will be presented with a Log In page.  During installation of BMON on the web server, a *super user* account was created; that username and password can be used to initially log into the system.  After the logging in as the superuser, you can create additional Users that can access the Admin interface, each with a different username, password, and editing privileges.  These new Users are created in the *Users* section of the Admin interface.
 
 ## Adding a Building
 
@@ -24,6 +24,18 @@ Here are the inputs for entering a new building:
 
 **Current Operating Mode:**  (Optional) This input indicates the current operating mode of the building.  The input is only used when evaluating [[Sensor Alerts]], which are discussed elsewhere.  Until you start using Sensor Alerts, you can leave this input at its default value, '------'.
 
-**Latitude** and **Longitude:**  The BMON system allows viewing of the monitored buildings on a Map.  Enter the Latitude and Longitude of the building, in decimal format, so it is properly placed on the map.  You can determine the lat/lon from Google Maps using [[these instructions|https://support.google.com/maps/answer/18539?hl=en]].
+**Latitude** and **Longitude:**  The BMON system allows viewing of the monitored buildings on a Map.  Enter the Latitude and Longitude of the building, in decimal format, so it is properly placed on the map.  You can determine the lat/lon of a building from Google Maps using [[these instructions|https://support.google.com/maps/answer/18539?hl=en]].
 
+**Time Zone of Facility:**  Enter the timezone where the building is located, for example "US/Alaska".  The list of valid time zones comes from the Olson Timezone database and is [[available here|http://en.wikipedia.org/wiki/List_of_tz_database_time_zones]].
 
+**Occupied Schedule of Facility:**  (Optional) Some buildings are not occupied 24/7.  A number of the BMON graphs and reports highlight sensor values during the occupied periods of the building.  If this building is not continually occupied, enter its occupied schedule here.  Here is an example of how you would enter the schedule of a building that is occupied 8a - 5p on Mon - Fri and Noon - 4p on Saturday:
+
+    M-F: 8a-5p
+    Sa: 12p-4p
+
+Here is a more complicated schedule:
+
+    M-F: 8a-5p
+    Tu, Th : 6:30p - 7p, 8p - 9:45p
+
+The input allows for multiple lines of entry, each line being a different set of occupied periods.  Days are separated from time ranges with a colon.  Days can be abbreviated or spelled out.  Day ranges like `Mon-Fri` are valid, or individual days can be separated by commas, like `M, W, F`.  Start and end times are separated by a `-`, and multiple time ranges can be separated by a comma as shown in the prior example.
