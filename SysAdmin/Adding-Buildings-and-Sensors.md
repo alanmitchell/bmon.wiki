@@ -68,6 +68,20 @@ Here are the key inputs for configuring a new sensor:
 
 [[images/monnit_id.png]]
 
-An example of a Monnit Sensor ID is `29938`.  If the sensor is a 1-wire temperature sensor attached to a Mini-Monitor, the ID is the 1-wire ID for the sensor, such as `28.7CED4B050000`.  If this "sensor" is actually a calculated field or a value retrieved from an Internet weather service, you must create an ID that is not in use by any other sensor.  The ID can contain numbers and letters and cannot be more than 30 characters long.
+An example of a Monnit Sensor ID is `29938`.  If the sensor is a 1-wire temperature sensor attached to a Mini-Monitor, the ID is the 1-wire ID for the sensor, such as `28.7CED4B050000`.  If this "sensor" is actually a calculated field or a value retrieved from an Internet weather service, you must create an ID that is not in use by any other sensor.  The ID can contain numbers and letters and cannot be more than 30 characters long.  An example of such as ID is `anc_merril_temp` (Anchorage Merril Field temperature).
 
 **Title:**  The Title input is the descriptive name of the sensor and is the name displayed to users of the system.  An example is "Boiler Supply Temp".  The Title must be 50 characters or less.  You do not need to include the building name in the Title, as that will be displayed separately.
+
+**Unit:**  Select the units for this sensor's values, such as `temperature: deg F`.  A number of different Unit types are available, but you can easily add others by clicking the green plus symbol to the right of the dropdown box.  When adding a new Unit, you are asked for the `Unit Label`  (deg F in the above example) and the `Measurement Type` (temperature in the above example).  Any Units you add will be permanently available for other sensors.
+
+**Calculated Field:**  For a sensor that is posting values to the BMON system, this checkbox should not be checked.  If the "sensor" you are adding is actually calculated from other sensor values or is acquired from the Internet, then this box should be checked and you should refer to [[this document|Calculated Fields]] for information on how to create Calculated Fields.
+
+**Transform or Calculated Field Function Name:**  If the value that is posted by the sensor needs to be converted to a different value before being stored and displayed to the user, this input needs to be filled in.  The simplest way of using this input is to type in a math expression that performs the conversion. Use the variable `val` to represent the sensor's raw value before conversion.  For example, if the sensor posts in degrees C and you want to convert to degrees F, you would use the following conversion expression:
+
+    1.8 * val + 32
+
+As another example, let's say that you know that a temperature sensor is reading 1.5 degrees too high.  You can use a conversion expression to correct the reading:
+
+    val - 1.5
+
+There are more complicated uses of this input.  For example pulse counter sensor values can be converted to engineering units like `kW` or `Btu/hr` through use of a Transform Function.  Read about these [[uses here|Transform Functions]].  This input is also used for [[Calculated Fields]].

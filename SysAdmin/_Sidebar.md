@@ -1,4 +1,4 @@
-###[[Home|Home]] > [[System Administrators|System Administrator Introduction]]
+###[[Home]] > [[System Administrators|System Administrator Introduction]]
 
 - [[BMON Installation|How to Install BMON on a Web Server]]
 
@@ -7,6 +7,10 @@
 - [[Sensor Alerts]]
 
 - [[Creating a Dashboard]]
+
+- [[Transform Functions]]
+
+- [[Calculated Fields]]
 
 - [[Archiving Data|Archiving and Analyzing Data from the System]]
 
