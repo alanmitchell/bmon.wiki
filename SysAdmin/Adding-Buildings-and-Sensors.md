@@ -13,3 +13,17 @@ Once logged in, the following screen should appear; click the *Buildings* link a
 Once in the Buildings section of the Admin interface, you will see the list of buildings that have already been entered into the system.  If the system is new, only the Sample Building will be shown.  In the screenshot below, a number of buildings have already been configured.  As the image shows, click the *Add building* button to add another building.
 
 [[images/add_bldg.png]]
+
+An *Add building* page will appear, and the top portion of the page contains the essential inputs for adding a new building:
+
+[[images/bldg_edit.png]]
+
+Here are the inputs for entering a new building:
+
+**Title:**  Enter the name of this building as you want it to appear in all of the reports and graphs.
+
+**Current Operating Mode:**  (Optional) This input indicates the current operating mode of the building.  The input is only used when evaluating [[Sensor Alerts]], which are discussed elsewhere.  Until you start using Sensor Alerts, you can leave this input at its default value, '------'.
+
+**Latitude** and **Longitude:**  The BMON system allows viewing of the monitored buildings on a Map.  Enter the Latitude and Longitude of the building, in decimal format, so it is properly placed on the map.  You can determine the lat/lon from Google Maps using [[these instructions|https://support.google.com/maps/answer/18539?hl=en]].
+
+

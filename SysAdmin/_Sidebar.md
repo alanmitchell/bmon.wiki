@@ -4,6 +4,8 @@
 
 - [[Add Buildings & Sensors|Adding Buildings and Sensors]]
 
+- [[Sensor Alerts]]
+
 - [[Archiving Data|Archiving and Analyzing Data from the System]]
 
 - [[System Capacity|System Performance with High Loading]]
