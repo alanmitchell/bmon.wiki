@@ -83,7 +83,7 @@ Here are the key inputs for configuring a new sensor:
 
 [[images/monnit_id.png]]
 
-An example of a Monnit Sensor ID is `29938`.  If the sensor is a 1-wire temperature sensor attached to a Mini-Monitor, the ID is the 1-wire ID for the sensor, such as `28.7CED4B050000`.  If this "sensor" is actually a calculated field or a value retrieved from an Internet weather service, you must create an ID that is not in use by any other sensor.  The ID can contain numbers and letters and cannot be more than 30 characters long.  An example of such as ID is `anc_merril_temp` (Anchorage Merril Field temperature).
+An example of a Monnit Sensor ID is `29938`.  If the sensor is a 1-wire temperature sensor attached to a [[Mini-Monitor]], the ID is the 1-wire ID for the sensor, such as `28.7CED4B050000`.  If this "sensor" is actually a calculated field or a value retrieved from an Internet weather service, you must create an ID that is not in use by any other sensor.  The ID can contain numbers and letters and cannot be more than 30 characters long.  An example of such as ID is `anc_merril_temp` (Anchorage Merril Field temperature).
 
 **Title:**  The Title input is the descriptive name of the sensor and is the name displayed to users of the system.  An example is `Boiler Supply Temp`.  The Title must be 50 characters or less.  You do not need to include the building name in the Title, as that will be displayed separately.
 
