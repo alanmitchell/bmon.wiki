@@ -109,7 +109,7 @@ There are more complicated uses of this input.  For example pulse counter sensor
 
 - **`alarm_formatter`**: Displays a 0 as `OK` and anything else as `Alarm`.  To use this function, simply type `alarm_formatter` into the `Formatting Function Name` input box.
 - **`on_off_formatter`**: Converts a 0 into `Off` and a 1 to `On`.
-- There are a number of special status codes reported by the Burnham Alpine Boilers and the AERCO boilers, which are monitored by the "Mini-Monitor" setups.  These status codes have special formatting functions that are described in the Mini-Monitor documentation.
+- There are a number of special status codes reported by the Burnham Alpine Boilers and the AERCO boilers, which are monitored by the [[Mini-Monitor]] setups.  These status codes have special formatting functions that are described in the [[Mini-Monitor]] documentation.
 
 ---
 
@@ -117,7 +117,7 @@ Once these key inputs have been filled out for the Sensor, you can associate the
 
 [[images/bldg_to_sensor.png]]
 
-First, select the Building from the dropdown box (`AHFC Headquarters` in the example above).  Next, sensors are grouped into categories for a more organized display.  Choose a Sensor Group from the dropdown (`Domestic Hot Water` in the example above).  If a sensible Sensor Group is not available, you can add one by clicking the green plus symbol to the right of the dropdown; just supply a `Title` for the new Sensor Group and a `Sort Order` value that will be used to order your new Sensor Group relative to the other groups used for this building.
+First, select the Building from the dropdown box (`AHFC Headquarters` in the example above).  Next, users see sensors grouped into categories for a more organized display.  Choose a Sensor Group from the dropdown (`Domestic Hot Water` in the example above).  If an appropriate Sensor Group is not available, you can add one by clicking the green plus symbol to the right of the dropdown; just supply a `Title` for the new Sensor Group and a `Sort Order` value that will be used to order your new Sensor Group relative to the other groups used for this building.
 
 Finally, enter a `Sort order` for this sensor, which will be used to order the sensor within the Sensor Group.  Leaving space between your Sort order values (e.g. 10, 20, 30, etc.) makes sense so a future sensor can be fit in between existing sensors.
 
