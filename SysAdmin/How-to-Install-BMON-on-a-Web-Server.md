@@ -167,4 +167,4 @@ The sensor readings posted to the BMON system are stored in a SQLite database de
 
 ## Next Step: Add Buildings and Sensors
 
-The next step for configuring the BMON system is to use the Admin interface available at `<Domain URL>/admin/` to enter buildings and sensors into the system.  See documentation at XXXX for further explanation.
+The next step for configuring the BMON system is to use the Admin interface available at `<Domain URL>/admin/` to enter buildings and sensors into the system.  See the [[Adding Buildings and Sensors]] document for further explanation.
