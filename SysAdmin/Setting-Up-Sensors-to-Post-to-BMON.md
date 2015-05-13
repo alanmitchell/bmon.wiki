@@ -1,0 +1,1 @@
+Setting Up Sensors to Post to BMON

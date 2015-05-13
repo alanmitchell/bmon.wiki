@@ -1,6 +1,7 @@
 ###[[Home]] > [[System Administrators|System Administrator Introduction]]
 - [[BMON Installation|How to Install BMON on a Web Server]]
 - [[Add Buildings & Sensors|Adding Buildings and Sensors]]
+- [[Setting Up Sensors to Post to BMON]]
 - [[Multi-Building Charts]]
 - [[Sensor Alerts]]
 - [[Creating a Dashboard]]
