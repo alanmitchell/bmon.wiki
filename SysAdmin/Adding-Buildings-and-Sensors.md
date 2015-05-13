@@ -46,6 +46,21 @@ After completing the essential inputs discussed above, Save the new building by 
 
 [[images/save_add_buttons.png]]
 
+## Building Groups
+
+You can organize Buildings into Groups.  Users can then filter the list of buildings that they are analyzing down to a particular Building Group.  A Building Group could represent a geographical region or a group of building that are the responsibility of a particular staff member.  There are no restrictions on the meaning of each Building Group, and any one Building can be a member of multiple different groups.
+
+It is *not* necessary to set up any Building Groups.  If this feature is not of interest, skip to the next section titled **Adding Sensors**.
+
+To set up a Building Group, you need to go to the main Admin Screen.  If you just finished adding a building, you return to the Home screen of the Admin interface by clicking the `Home` link in the upper left corner:
+
+[[images/return_home.png]]
+
+Then, on the Home screen click the `Building groups` link in the left-hand column.  In the upper right corner of the next screen, click the `Add building group` button.  The Building Group editing screen is shown.  Below is a screenshot after a Building Group titled `Residential` has been set up.  There are 7 buildings shown in the right hand box that are in the `Residential` group; the two buildings on the left are not in the group.
+
+[[images/building_group_edit.png]]
+
+
 ## Adding Sensors
 
 This section describes how to add sensors into the BMON system.  If you just finished adding a building, you first need to return to the Home screen of the Admin interface by clicking the `Home` link in the upper left corner:
@@ -130,9 +145,9 @@ If you want to delete one or more sensors from the system, you can do so from th
 
 [[images/delete_sensors_list.png]]
 
-Check the box next to the sensors to delete, select `Delete selected sensors` from the `Action` dropdown, and then click the `Go` button.
+Check the boxes next to the sensors to delete, select `Delete selected sensors` from the `Action` dropdown, and then click the `Go` button.
 
-You can also delete an entire sensor while your are one the Editing screen for that sensor.  Click the `Delete` button in the lower left corner of the screen:
+You can also delete an entire sensor while your are on the Editing screen for that sensor.  Click the `Delete` button in the lower left corner of the screen:
 
 [[images/delete_sensor.png]]
 
