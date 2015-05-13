@@ -85,6 +85,8 @@ Django requires a `settings.py` file to provide essential information for runnin
 
         # --------- Generally shouldn't need to change anything beyond here ----------
 
+    Write down the BMSAPP_STORE_KEY that you created, as this will be needed when you are setting up sensors to post to the BMON system.
+
 ## Create the Django Database, Install Initial Data, and Prepare Static Files
 
 * Go to the main project directory `cd $HOME/webapps/bmon_django/bmon` or `cd ..` if you just finished the prior step.
