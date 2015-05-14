@@ -16,11 +16,11 @@ A few different sensor types have been set up to work with BMON (e.g. [[Monnit W
 
 ### [[Multi-Building Charts]]
 
-BMON can produce some reports and graphs that compare data across buildings.  These multi-building charts need to be configured through the web-based Admin interface.  Single building reports and charts come pre-configured so work out-of-the-box.
+BMON can produce some reports and graphs that compare data across buildings.  These multi-building charts need to be configured through the web-based Admin interface.  Single building reports and charts come work out-of-the-box without configuration.
 
 ### [[Sensor Alerts]]
 
-You can have BMON send you a text message or email if important sensor conditions occur, such as too low of Domestic Hot Water temperature.  Configuration of this feature is described in this document.
+You can have BMON send you a text message or email if important sensor conditions occur, such as too low of a Domestic Hot Water temperature.  Configuration of this feature is described in this document.
 
 ### [[Creating a Dashboard]]
 
