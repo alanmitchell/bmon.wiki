@@ -9,6 +9,5 @@
 - [[Transform Functions]]
 - [[Calculated Fields]]
 - [[Archiving Data|Archiving and Analyzing Data from the System]]
-- [[System Capacity|System Performance with High Loading]]
 - [[Mini-Monitor|Mini Monitor]]
-
+- [[System Capacity|System Performance with High Loading]]

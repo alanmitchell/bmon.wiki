@@ -6,6 +6,8 @@ Here is a link to the [[AHFC BMON Web Site|https://bms.ahfc.us/]].  Here is a sc
 
 [[images/sample_screen.png]]
 
+**HIGH CHARTS WARNING**
+
 This Wiki holds the documentation for the software.  The documentation is divided into three main sections, described below and available on the sidebar menu to the right of this screen.
 
 ## [[Users|User Introduction]]
