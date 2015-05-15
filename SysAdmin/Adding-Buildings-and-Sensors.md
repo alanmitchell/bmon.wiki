@@ -109,6 +109,7 @@ There are more complicated uses of this input.  For example pulse counter sensor
 
 - **`alarm_formatter`**: Displays a 0 as `OK` and anything else as `Alarm`.  To use this function, simply type `alarm_formatter` into the `Formatting Function Name` input box.
 - **`on_off_formatter`**: Converts a 0 into `Off` and a 1 to `On`.
+- **`occupied_formatter`**:  To be used with occupancy sensors.  Converts a 0 from the sensor to `Vacant` and a 1 to `Occupied`
 - There are a number of special status codes reported by the Burnham Alpine Boilers and the AERCO boilers, which are monitored by the [[Mini-Monitor]] setups.  These status codes have special formatting functions that are described in the [[Mini-Monitor]] documentation.
 
 ---
