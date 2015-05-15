@@ -40,3 +40,28 @@ The Alert Condition section is at the bottom of the Sensor edit screen, as shown
 
 [[images/add_alert_condx.png]]
 
+After clicking the link to add an Alert condition, the screen below appears to allow for configuration of the Alert.  For the screenshot below, the inputs have already been filled in but will be described next:
+
+[[images/alert_edit.png]]
+
+This alert is being set up to notify someone if the Boiler Supply temperature drops below 140 degrees F.  The first thing to ensure is that the `Active` checkbox is checked; it can be unchecked if you want to temporarily disable this Alert.
+
+Next, choose the correct comparison to make in the `Notify when the Sensor value is` dropdown.  In this case, we chose the `less than` comparison because we want to know when the sensor drops below or is less than a certain value.  The `This value:` input lets us set the trigger value, which in this case is 140 deg F.
+
+We will discuss the next two inputs related to Building mode later.  In this example they are not used and left with no selections.
+
+BMON will automatically create a relevant `Alert message`, or you can type your own message in the `Alert message` box.  We have left the message blank in this example and will use the one created by BMON.
+
+You can select a priority for this Alert in the `Priority of this Alert Situation` dropdown.  For text messages and Emails, this has little effect other than affecting the text in the Subject line of the message.  For Pushover notifications, the priority setting will affect the alert tones, and a setting of `Emergency` will force the User to acknowledge the Alert or the Alert will continue to repeat every 5 minutes.
+
+BMON checks for Alert conditions every 5 minutes.  However, you may not want to receive a notification every 5 minutes for the same Alert.  the `Hours to Wait before Notifying Again` input allows you to specify how long BMON should wait before notifying you again about the same Alert Condition.  In this example we have accepted the default value of 4 hours, so if this Alert Condition is still present 4 hours after the first Alert notification is sent, BMON will send out another notification.
+
+The final section allows you to select the Alert Recipients who will receive notifications for this Alert.  Double-clicking a name in the left `Available recipients` box will move the name into the `Chosen recipients` box.  The arrow icons between the two boxes can also be used to select and unselect recipients.
+
+Finally, click the `Save` button in the lower right corner to Save the Alert setup and any other changes you may have made to this Sensor.
+
+There is no limit to the number of Alert Conditions that you can create for one sensor.  Before clicking the `Save` button, we could have added another Alert Condition for this Boiler Supply temperature sensor by having clicked the `Add another Alert condition` link at the bottom of the screen.  Or after Saving the first condition, we can go back to the Sensor edit screen and add another condition.  It is common to want an Alert if a sensor has too low of a value and also want an Alert if the sensor value is too high.  For the Boiler Supply temperature example, you could set up an Emergency priority Alert if the temperature drops below 120 deg F.
+
+### Inactive Alerts
+
+### Alerts Affected by Building Mode
