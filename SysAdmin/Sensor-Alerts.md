@@ -22,5 +22,21 @@ One or more of these notification methods can be enabled for a Recipient.  The s
 
 Each notification method has some associated inputs; there is no need to fill out inputs for notification methods that are not used.  The inputs are for the most part self explanatory.  Do note that when you enter a cell phone number for the text message method, enter all 10 digits and do not use any dashes or spaces in the number.  Select the cell phone carrier from the dropdown box; if a carrier is not available in the list, please contact the [[developer|Contact Info]] to have it added.
 
+The Pushover notification service has some advantages relative to Email and Text:
 
+- Messages from BMON will not be mixed in with your normal Email and Text messages.
+- You can set up Quiet Hours in Pushover so that normal priority notifications will be quieted during those hours.
+- BMON allows you to assign priorities to notifications.  Pushover can treat those priorities differently, producing more noticeable alert sounds for higher priorities.
+
+## Adding Alert Conditions
+
+You add an Alert Condition to a specific sensor in the BMON system.  So, you first need to access the screen that allows you to edit information about the particular Sensor.  To do this, return the `Home` screen by clicking the `Home` link in the upper left corner of whatever Admin screen you are currently on.  Next, click the `Sensors` link in the left column as shown below:
+
+[[images/main_scr_config_sensor.png]]
+
+Next, you need to find the Sensor that you want to configure an Alert condition for.  Remmber that you can Filter sensors by Building by using the Filter box at the right hand side of the screen.  Once you locate the Sensor, click it to bring up its Edit screen.
+
+The Alert Condition section is at the bottom of the Sensor edit screen, as shown in the screenshot below:
+
+[[images/add_alert_condx.png]]
 
