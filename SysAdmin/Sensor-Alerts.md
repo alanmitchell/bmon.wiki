@@ -64,4 +64,14 @@ There is no limit to the number of Alert Conditions that you can create for one 
 
 ### Inactive Alerts
 
+You may want to know when a sensor is failing to post new readings.  You can set up a special "Inactive" Alert for this purpose.  The `Notify when the Sensor value is` input contains a number of choices, including `less than`, `greater than`, etc.  The last choice in the dropdown is `inactive`.  Selecting this choice will create an Alert that will notify recipients if the sensor has not posted a reading during the last two hours (or the value for the BMSAPP_SENSOR_INACTIVITY setting in the [[BMON Django settings file|How to Install BMON on a Web Server]].  If `inactive` is chosen, the trigger value input is ignored.
+
 ### Alerts Affected by Building Mode
+
+Sometimes, Alert conditions only matter during certain seasons of the year or when a facility is in a particular operating mode.  A particular circulation pump may need to be On for the entire Winter, but need not be On during the Summer.  You can add a "Building Mode" check to your Alert Condition by filling out the two Alert Condition inputs shown below:
+
+[[images/alert_bldg_mode.png]]
+
+For our Boiler Supply temperature example, the above settings would cause the Alert to be issued *only if* the `Glacierview` building is in `Winter` mode.  To set the particular operating mode of a building, you need to manually go to the Edit screen for the Building and set the `Current Operating Mode` input.  There is provision in BMON for the building operating mode to be automatically determined.
+
+BMON comes pre-configured with the `Winter` and `Summer` operating mode choices.  On the main Admin screen you will find a link to `Building Modes` where you can add and delete Building Operating Modes so they are appropriate for your situation.
