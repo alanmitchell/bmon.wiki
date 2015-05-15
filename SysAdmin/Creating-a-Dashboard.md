@@ -2,7 +2,13 @@ A dashboard provides an easy-to-understand display of the current values from ke
 
 [[images/sample_dashboard.png]]
 
-This document explains how to create Dashboards.  You can create one Dashboard for each building in the BMON system.  Any or all of the sensors associated with the building can be displayed in the Dashboard.  To create a Dashboard for a building, log into the Admin interface and navigate to the screen that allows you to edit or configure the building.  More details are provided in [[this article|Adding Buildings and Sensors]] but the basic steps are:
+This document explains how to create Dashboards.  You can create one Dashboard for each building in the BMON system.  Any or all of the sensors associated with the building can be displayed in the Dashboard.  
+
+This screenshot shows the three different types of Dashboard Widgets (the Gauge has a light red background because its value is outside the normal (green) range):
+
+[[images/widget_types.png]]
+
+To create a Dashboard for a building, log into the Admin interface and navigate to the screen that allows you to edit or configure the building.  More details are provided in [[this article|Adding Buildings and Sensors]] but the basic steps are:
 
 - Go to the main Home screen for the Admin Interface by clicking the `Home` link in the upper left corner of your current screen.
 - Click the `Buildings` link in the left column of the `Home` screen.
@@ -14,10 +20,6 @@ At the very bottom of the editing page for the building should be a section for 
 
 A Dashboard is made up of individual Widgets arranged in rows and columns.  For the sample Dashboard shown above, there are five Widgets in the first row (a Label, two Green/Red LEDs, and two Gauges), and four Widgets in the second row (a Label and three Gauges).  So, to create this Dashboard, you would need to enter nine different Dashboard items for the building.
 
-This screenshot shows the three different types of Dashboard Widgets:
-
-[[images/widget_types.png]]
-
 A blank Dashboard item is provided to start with, and additional items are created by clicking the `Add another Dashboard item` link at the bottom of the page.  When finished entering items, click the `Save` button for the Building found in the lower right corner of the page.  If you would like to save your work before finishing all Dashboard items, click the `Save and continue editing` button, which will leave on the editing screen.
 
 Here are sample inputs for a Gauge Widget:
@@ -28,7 +30,7 @@ The `Widget Type` input is a dropdown showing the three different Widget types, 
 
 Next, the Sensor that you wish to display in this Gauge is selected in the `Sensor` dropdown.  If you want to title the Gauge with something other than the Sensor's title, you can enter the new title in the optional `Widget Title` box.
 
-If you look at the pictures of the Gauge control above, you see that a portion of the scale is colored Green and the rest is Red.  The Green area designates the normal range of sensor values.  You enter is normal range by filling in the `Minimum normal value` and `Maximum normal value` inputs for the Dashboard item.  For this example, the normal ranges goes from a minimum value of 130 deg F to a maximum value of 160 deg F.
+If you look at the pictures of the Gauge control above, you see that a portion of the scale is colored Green and the rest is Red.  The Green area designates the normal range of sensor values.  You enter the normal range by filling in the `Minimum normal value` and `Maximum normal value` inputs for the Dashboard item.  For this example, the normal ranges goes from a minimum value of 110 deg F to a maximum value of 135 deg F.
 
-Finally, the Gauge has starting value and ending value.  BMON will make reasonable estimates for these given what you put in for the Normal range.  But, if you want to explicitly specify the range of the Gauge, you can enter values for `Minimum axis value` and/or `Maximum axis value`.  In this example, we let BMON pick those values instead of entering them.
+Finally, the Gauge has starting value and ending value.  BMON will make reasonable estimates for these given what you put in for the Normal range.  But, if you want to explicitly specify the full range of the Gauge, you can enter values for `Minimum axis value` and/or `Maximum axis value`.  In this example, we let BMON pick those values instead of entering them.
 
