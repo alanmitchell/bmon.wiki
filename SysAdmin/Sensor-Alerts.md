@@ -72,6 +72,6 @@ Sometimes, Alert conditions only matter during certain seasons of the year or wh
 
 [[images/alert_bldg_mode.png]]
 
-For our Boiler Supply temperature example, the above settings would cause the Alert to be issued *only if* the `Glacierview` building is in `Winter` mode.  To set the particular operating mode of a building, you need to manually go to the Edit screen for the Building and set the `Current Operating Mode` input.  There is provision in BMON for the building operating mode to be automatically determined.
+For our Boiler Supply temperature example, the above settings would cause the Alert to be issued *only if* the `Glacierview` building is in `Winter` mode.  To set the particular operating mode of a building, you need to manually go to the Edit screen for the Building and set the `Current Operating Mode` input.  There is no provision in BMON for automatic determination of the building operating mode.
 
 BMON comes pre-configured with the `Winter` and `Summer` operating mode choices.  On the main Admin screen you will find a link to `Building Modes` where you can add and delete Building Operating Modes so they are appropriate for your situation.
