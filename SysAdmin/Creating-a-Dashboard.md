@@ -46,6 +46,6 @@ Finally, here are sample inputs for a Label Widget:
 
 This Widget simply shows a label in the Dashboard; the Widget is *not* linked to any sensor.  The only inputs that are used are the `Widget type`, `Row number`, `Column number`, and `Widget Title`, which is the label that will be displayed.
 
-To delete any Dashboard items, check the `Delete` box on the right side of the inputs for the item.  Then click the `Save` button in the lower right corner of the page.  *Do Not* click the red `x Delete` button in the lower left corner of the page, as that will delete the entire Building, not just the selected Dashboard items.
+To delete any Dashboard items, check the `Delete` box on the right side of the inputs for the item (not shown in the image above).  Then click the `Save` button in the lower right corner of the page.  *Do Not* click the red `x Delete` button in the lower left corner of the page, as that will delete the entire Building, not just the selected Dashboard items.
 
-If there are any Dashboard items configured for a Building, the Dashboard will automatically be added as the first item in the list of Reports/Charts that a User can select for the Building.
+If there are any Dashboard items configured for a Building, the Dashboard will automatically be added as the first item in the list of Reports/Charts that a User can select and view for the Building.
