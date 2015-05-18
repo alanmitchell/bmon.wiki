@@ -41,7 +41,7 @@ This chart allows the User to compare the Energy Use per square foot of building
 
 [[images/energy_use.png]]
 
-To use this type of chart, each building that you want to include in the chart must have one sensor (it can be a [[Calculated Field|Calculated Fields]]) that measures the rate of energy use that you want to compare across buildings.  Also, the rate of energy use must be expressed in the same units for each building.  In this example, the chart compares electricity use per square foot across three buildings.  Each one of buildings has a sensor that measures the rate of electricity use in kW for the building.  So, the prerequisites for this chart are satisfied.
+To use this type of chart, each building that you want to include in the chart must have one sensor (it can be a [[Calculated Field|Calculated Fields]]) that measures the rate of energy use that you want to compare across buildings.  Also, the rate of energy use must be expressed in the same units for each building.  In the example chart above, the chart compares electricity use per square foot across three buildings.  Each one of buildings has a sensor that measures the rate of electricity use in kW for the building.  So, the prerequisites for this chart type are satisfied.
 
 Here are Multi-Building Chart inputs that created the above chart:
 
@@ -51,11 +51,22 @@ Many inputs have the same meaning as they did in the Current Values Report, but 
 
     value_units: kWh/year
 
-This energy is only used as part of the label for the vertical axis of the chart.  referring back to the chart image above, you will see that the vertical axis label is `kWh/year/ft2`;  the `/ft2` was added to the `value_units` entry to come up with this final chart label.
+This entry is only used as part of the label for the vertical axis of the chart.  referring back to the chart image above, you will see that the vertical axis label is `kWh/year/ft2`;  the `/ft2` was added to the `value_units` entry to come up with this final chart label.
 
 The other necessary entry into the `General Chart Parameters` box is the `multiplier` entry.  In this example a `multiplier` value of 8766 is entered as:
 
     multiplier: 8766.0
 
+This multiplier value is the amount that you need to multiply the rate of energy use by in order to calculate the desired energy units given by `value_units`.  In our example, we explained above that each of the three buildings has a sensor that measures the rate of electricity in kW.  Since we have decided this chart will display total energy use in `kWh/year`, we need to multiply the rate of electricity use in kW by the hours in a year to arrive at kWh/year of total electricity use.  Thus, the multiplier must be 8766 (average hours in a year including leap years).
+
+As another example, assume our building sensors measured heating fuel use and reported it in Btu/hour units.  For the multi-building chart to compare fuel use across buildings, assume that we wish to express total fuel use in kBtu/year (1,000s of Btus per year).  To calculate total kBtu/year from an average Btu/hour value, you need to multiply by 8766 to arrive at Btus/year and then divide by 1,000 to convert to kBtu.  So, the final multiplier would be 8766/1000 = `8.766`.  Our `value_units` entry would be `kBtu/year`.
+
+To finish this chart configuration, additional information needs to be entered for each building that will be compared.  In the inputs screenshot above, you can see that each building has a `floor_area` and `id_value` entry.  The floor area entry should be the floor area of the building in square feet.  The `id_value` entry is the Sensor ID of the sensor that is measuring energy use in this building (the instructions above for the Current Sensor Values Report for finding Sensor IDs apply here as well).  Format of entry is important; there must be a space after the colon in each line:
+
+    floor_area: 77900
+    id_value: 38511
 
 
+## Energy / Degree-Day / ft2 Chart
+
+[[images/energy_dd_inputs.png]]
