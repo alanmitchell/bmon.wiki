@@ -33,4 +33,29 @@ Next, move on to the `Chart building infos` section of the inputs.  If you just 
 
 The `Sort Order` columns affects where this building will appear in the list of buildings that are included in the report.
 
-Once you complete one Building, use the `Add another Chart building info` link to bring up another blank form for the next building to include in your report.  Continue this process until all the designed Buildings/Sensors have been entered for the report.  Click the `Save` button in the lower right corner to complete the report.  It will now be available for Users to view.
+Once you complete one Building, use the `Add another Chart building info` link to bring up another blank form for the next building to include in your report.  Continue this process until all the desired Buildings/Sensors have been entered for the report.  Click the `Save` button in the lower right corner to complete the report.  It will now be available for Users to view.
+
+## Energy / ft2 Chart
+
+This chart allows the User to compare the Energy Use per square foot of building across multiple buildings.  Here is a sample of the report:
+
+[[images/energy_use.png]]
+
+To use this type of chart, each building that you want to include in the chart must have one sensor (it can be a [[Calculated Field|Calculated Fields]]) that measures the rate of energy use that you want to compare across buildings.  Also, the rate of energy use must be expressed in the same units for each building.  In this example, the chart compares electricity use per square foot across three buildings.  Each one of buildings has a sensor that measures the rate of electricity use in kW for the building.  So, the prerequisites for this chart are satisfied.
+
+Here are Multi-Building Chart inputs that created the above chart:
+
+[[images/energy_use_inputs.png]]
+
+Many inputs have the same meaning as they did in the Current Values Report, but there some important new inputs.  You must select the `Energy / ft2` choice in the `Type of Chart` dropdown.  There are also two important entries in the `General Chart Parameters in YAML Form` box that depend on the units used for the sensors that are measuring energy use and the total energy units you want to display on the chart.  For this example, the chart will display energy use in terms of kWh per year.  This unit is entered as one line in the `General Chart Parameters` box as:
+
+    value_units: kWh/year
+
+This energy is only used as part of the label for the vertical axis of the chart.  referring back to the chart image above, you will see that the vertical axis label is `kWh/year/ft2`;  the `/ft2` was added to the `value_units` entry to come up with this final chart label.
+
+The other necessary entry into the `General Chart Parameters` box is the `multiplier` entry.  In this example a `multiplier` value of 8766 is entered as:
+
+    multiplier: 8766.0
+
+
+
