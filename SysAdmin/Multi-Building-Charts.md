@@ -28,9 +28,9 @@ You fill in the `Title` field with a name for this report.  This will be the nam
 
 Next, move on to the `Chart building infos` section of the inputs.  If you just started creating the report, there will a blank `Chart building infos` item to fill out.  You fillout one of these for each Building that will appear in your report.  In the sample shown above, the `Glacierview` building was selected from the dropdown as the first Building to show in report.  Next, the large box in the `Chart Parameters in YAML Form` needs to be filled out with the Sensor IDs from the Glacierview building that you want to appear in the report.  For each sensor you want to include, enter it on a separate line with a dash and a space preceding it, `- `.  Here is the exact format for two Sensors having the IDs `29931` and `29929`:
 
-```
-- 29931
-- 29929
-```
+    - 29931
+    - 29929
 
+The `Sort Order` columns affects where this building will appear in the list of buildings that are included in the report.
 
+Once you complete one Building, use the `Add another Chart building info` link to bring up another blank form for the next building to include in your report.  Continue this process until all the designed Buildings/Sensors have been entered for the report.  Click the `Save` button in the lower right corner to complete the report.  It will now be available for Users to view.
