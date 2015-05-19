@@ -37,7 +37,7 @@ Once you complete one Building, use the `Add another Chart building info` link t
 
 ## Energy / ft2 Chart
 
-This chart allows the User to compare the Energy Use per square foot of building across multiple buildings.  Here is a sample of the report:
+This chart allows the User to compare the Energy Use per square foot of building across multiple buildings.  Here is a sample of the chart:
 
 [[images/energy_use.png]]
 
@@ -69,4 +69,20 @@ To finish this chart configuration, additional information needs to be entered f
 
 ## Energy / Degree-Day / ft2 Chart
 
+The `Energy / Degree-Day / ft2` chart compares energy use across buildings normalized for both the size of the building and the number of heating degree-days experienced by the building.  This allows better comparisons of buildings of varying sizes located in different climates.  Here is an example of the chart:
+
+[[images/energy_dd.png]]
+
+As before with the `Energy / ft2` chart, each building that you want to include in the chart must have one sensor (it can be a [[Calculated Field|Calculated Fields]]) that measures the rate of energy use that you want to compare across buildings.  Also, the rate of energy use must be expressed in the same units for each building.  Finally, there must be an outdoor temperature sensor available for each building in the chart.  These "sensors" can be weather stations accessible across the Internet, as explained in [[Calculated Fields]].
+
+Here are the main inputs and the inputs for the first two buildings that are present in the above chart: 
+
 [[images/energy_dd_inputs.png]]
+
+From the `Type of Chart` dropdown, `Energy / Degree-Day /f2` is selected.  There are three important inputs in the `General Chart Parameters` box.  The `base_temp` input allows you to specify the base temperature used when calculating heating degree days.  Choosing a base temperature near the "balance point" of the buildings is best; the balance point is the outdoor temperature above which no heat is typically needed in the building.  65 degrees F is the most typical base temperature, but in this chart 60 degrees F is used because these buildings typically do not need heat until outdoor temperatures drop below 60 F.
+
+`value_units` specifies the Energy units that you want to use in the chart.  In this example, `Btus` are entered, so the chart vertical axis will be `Btus/ft2/degree-day`.  Finally, the `multiplier` input can be specified (it defaults to 1.0 if not provided).  As stated above, every building must have a sensor that reports the rate of energy use using units that are consistent across all the buildings.  The `multiplier` converts the rate of energy use into the amount of energy consumed in one hour expressed in `value_units`.  As an example, assume the sensors report in Btu/hour and the `value_units` are Btus.  The `multiplier` in this case is 1.0; if the rate of energy use is 100,000 Btu/hour there will be 100,000 Btus used in one hour.  If `value_units` were kBtu (1,000s of Btus), the multiplier would need to be 0.001, since a rate of use of 100,000 Btu/hour would use 100 kBtus in one hour.
+
+For each building that is presented in the chart, three different `Chart Parameter` inputs are required.  As in the prior chart, a `floor_area` input giving the building floor area in square feet is required.  Also similar to the prior chart, an `id_value` input is needed to provide the Sensor ID of the sensor that measures the rate of energy use for the building.  The new input for this chart type is `id_out_temp`.  For this input you need to supply the Sensor ID of an outdoor temperature sensor that is appropriate for the building.  For the example above, the outdoor temperature sensor for the `AHFC Headquarters` building is `bon_tudor_temp`.  This is a Weather Underground weather station that was setup as a [[Calculated Field|Calculated Fields]].  For the `Chugach Manor` building, the outdoor temperature sensor has the Senor ID of `anc_merril_temp`, which comes from the Merril Field, Anchorage, Alaska National Weather Service site.
+
+After entering information for each of the buildings to be presented in the chart, click `Save` in the lower right corner, and the chart will be available to users.
