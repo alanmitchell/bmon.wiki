@@ -6,7 +6,7 @@
 - [[Multi-Building Charts]]
 - [[Sensor Alerts]]
 - [[Creating a Dashboard]]
-- [[Transform Functions]]
+- [[Transform Expressions]]
 - [[Calculated Fields]]
 - [[Archiving Data|Archiving and Analyzing Data from the System]]
 - [[Mini-Monitor|Mini Monitor]]

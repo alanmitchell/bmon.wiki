@@ -99,9 +99,9 @@ As another example, let's say that you know that a temperature sensor is reading
 
     val - 1.5
 
-There are more complicated uses of this input.  For example pulse counter sensor values can be converted to engineering units like `kW` or `Btu/hr` through use of a Transform Function.  Read about these [[uses here|Transform Functions]].  This input is also used for [[Calculated Fields]].
+There are more complicated uses of this input.  For example pulse counter sensor values can be converted to engineering units like `kW` or `Btu/hr` through use of a Transform Expression.  Read about these [[uses here|Transform Expressions]].  This input is also used for [[Calculated Fields]].
 
-**Function Parameters in YAML form:**  For the more sophisticated uses of [[Transform Functions]] and [[Calculated Fields]], extra information is sometimes needed and entered here.  Refer to those documents for more information.  For simple sensors, this input should be left blank.
+**Function Parameters in YAML form:**  For the more sophisticated uses of [[Transform Expressions]] and [[Calculated Fields]], extra information is sometimes needed and entered here.  Refer to those documents for more information.  For simple sensors, this input should be left blank.
 
 **Calculation order:**  This input is used with [[Calculated Fields]] and affects which calculations are done first.  For normal sensors or calculated fields where calculation order does not matter, the default value of 0 should be used.
 

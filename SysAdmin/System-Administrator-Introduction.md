@@ -30,9 +30,9 @@ A summary "Dashboard" can be created for any of the buildings in the BMON system
 
 This document describes how the Dashboards are created.
 
-### [[Transform Functions]]
+### [[Transform Expressions]]
 
-Some sensors do not send data in a format that you would like to display.  Or, some sensors have small errors that need correction.  "Transform" functions allow you to convert units or transform values before storage and display in BMON.
+Some sensors do not send data in a format that you would like to display.  Or, some sensors have small errors that need correction.  "Transform" expressions allow you to convert units or transform values before storage and display in BMON.
 
 ### [[Calculated Fields]]
 
