@@ -70,8 +70,10 @@ Unlike [[Transform Expressions]], there is unfortunately no general method for c
 
 |Function Name|Expression Performed|Notes|
 |-------------|--------------------|-----|
-|`linear`|`slope * val + offset`||
-
+|`linear`|`slope * val + offset`  
+`slope` default is 1.0  
+'offset` default is 0.0||
+|AminusB|`A - B`||
 
 
 
