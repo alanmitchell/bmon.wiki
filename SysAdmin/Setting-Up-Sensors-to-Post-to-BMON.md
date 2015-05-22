@@ -95,4 +95,30 @@ The response from a successful HTTP request will be `1 readings stored successfu
 
 ### Storing Multiple Sensor Readings
 
+It is possible to post multiple sensor readings to BMON from one or more sensors.  To do so, an HTTP POST request must be made.  The URL to send the request to is:
+
+    '[URL of BMON site]/readingdb/reading/store/'
+
+where `[URL of BMON site]` is filled in with your BMON URL, e.g. `https://bms.ahfc.us`.  The message body of the POST request should be a [[JSON|http://www.w3schools.com/json/default.asp]] string following the pattern of this example:
+
+    {"storeKey": "123abc", 
+     "readings": [
+        [1432327040, "28.FFFA1C031400", 71.788], 
+        [1432327042, "test_cpu_temp", 45.527], 
+        [1432327040, "28.FF1A2D021400", 65.859]
+        ]
+    }
+
+The JSON object has two name/value pairs.  The first name is the `storeKey`, and the associated value must contain the `BMSAPP_STORE_KEY` setting you created in the BMON settings file.  The next name is `readings`, the value of which is an array of sensor readings that you would like to store in BMON.  Each element of that array is in turn a 3-element array representing one reading. In the example above, the first sensor reading is:
+
+    [1432327040, "28.FFFA1C031400", 71.788]
+
+The `1432327040` element is the UTC timestamp of the sensor reading, expressed as a [[Unix timestamp|http://www.unixtimestamp.com/]]  (number of seconds since January 1, 1970).  If you send a timestamp with fractional seconds, BMON will truncate to an integer value.  The `"28.FFFA1C031400"` element is the unique BMON Sensor ID surrounded in double-quotes.  The `71.788` is the actual sensor reading and must be a number.  There can be as many sensor readings (each a 3-element array) as you need.
+
+If the Post was entirely successful, you receive a response like:
+
+    3 readings stored successfully
+
+which tells you how many readings were successfully stored.  If any errors occurred while storing readings, error messages separated by newline characters are appended to the above success phrase.  If no readings were stored successfully, the response will be "0 readings stored successfully" plus an error message for each unsuccessful reading.
+
 
