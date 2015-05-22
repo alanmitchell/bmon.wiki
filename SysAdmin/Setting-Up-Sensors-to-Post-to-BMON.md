@@ -71,7 +71,7 @@ Next, you need to add a query string containing additional data about this senso
 
     storeKey=[store key]&val=[sensor value]&ts=[date/time of reading]
 
-The `[store key]` has been discussed before and is the `BMSAPP_STORE_KEY` setting you created in the BMON settings file.  `[sensor value]` is the sensor's reading value that is being posted to the BMON database.  `[date/time of reading]` is the time of the sensor reading expressed in [[Coordinated Universal Time (UTC)|http://en.wikipedia.org/wiki/Coordinated_Universal_Time]].  The date/time should be entered as a string value, such as `Dec 3, 2014 10:03:45 PM`, but it must be properly [[URL encoded|http://en.wikipedia.org/wiki/Query_string#URL_encoding]].  The prior date string, encoded properly, should be transmitted as: `Dec+3%2C+2014+10%3A03%3A45+PM`.  The format of the date/time string is very flexible as the [[Python dateutil parser|https://labix.org/python-dateutil#head-a23e8ae0a661d77b89dfb3476f85b26f0b30349c]] is used.  All of the following strings are valid and parse to the same date/time.
+The `[store key]` has been discussed before and is the `BMSAPP_STORE_KEY` setting you created in the BMON settings file.  `[sensor value]` is the sensor's reading value that is being posted to the BMON database; it needs to be a number.  `[date/time of reading]` is the time of the sensor reading expressed in [[Coordinated Universal Time (UTC)|http://en.wikipedia.org/wiki/Coordinated_Universal_Time]].  The date/time should be entered as a string value, such as `Dec 3, 2014 10:03:45 PM`, and it must be properly [[URL encoded|http://en.wikipedia.org/wiki/Query_string#URL_encoding]].  The prior date string, encoded properly, would be transmitted as: `Dec+3%2C+2014+10%3A03%3A45+PM`.  The format of the date/time string is very flexible as the [[Python dateutil parser|https://labix.org/python-dateutil#head-a23e8ae0a661d77b89dfb3476f85b26f0b30349c]] is used.  All of the following strings are valid and parse to the same date/time.
 
     December 3, 2014 10:03:45 PM
     Dec 3, 2014 10:03:45 PM
@@ -90,3 +90,9 @@ The same request can be made with the POST method by sending a POST request to t
 and including this query string in the message body of the POST request:
 
     storeKey=123abc&val=125.3&ts=Dec+3%2C+2014+10%3A03%3A45+PM
+
+The response from a successful HTTP request will be `1 readings stored successfully`.  If unsuccessful, an error message will be returned.
+
+### Storing Multiple Sensor Readings
+
+
