@@ -12,7 +12,7 @@ Monnit wireless sensors transfer their collected data to the iMonnit Intenet sit
 
 [[images/monnit_01.png]]
 
-And here is the dialog box where you configure the export of data to BMON:
+And here is the dialog box that appears to allow you to configure the export of data to BMON:
 
 [[images/monnit_02.png]]
 
