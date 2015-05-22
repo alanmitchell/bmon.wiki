@@ -28,7 +28,7 @@ You need to substitute the web URL for your BMON site in the `[URL of BMON site]
 
 After Saving the dialog box, sensor data should be forwarded to the BMON site after it arrives at the iMonnit site.  On the previous configuration dialog, there is a `Last Result` field that shows the result from the last sensor post to BMON.  It should say `1 readings stored successfully` if the process is working.  If not, an error message will appear in this field.
 
-[[Mini-Monitor]]
+## [[Mini-Monitor]]
 
 The Mini-Monitor data acquisition system was developed for the AHFC Building Monitoring project.  It directly posts data to the BMON system.  As described in the [[Mini-Monitor Documentation|Mini-Monitor]], there are two critical entries for data posting in the Mini-Monitor settings file:
 
@@ -43,10 +43,50 @@ If you have a building DDC control system that utilizes the Niagara AX software 
 
     [URL of BMON site]/readingdb/reading/[Sensor ID]/store/
 
-`[URL of BMON site]` has the same meaning as before.  For the `[Sensor ID]` placeholder, you need to create a unique Sensor ID for this point.  This will become the Sensor ID for this point in the BMON system.  The second important input is `Format`, which should be entered as:
+`[URL of BMON site]` has the same meaning as before.  For the `[Sensor ID]` placeholder, you need to create a unique Sensor ID for this DDC point.  This will become the Sensor ID for this point in the BMON system.  The second important input is `Format`, which should be entered as:
 
     storeKey=[store key]&val=%newValue.value%
 
 The `[store key]` placeholder has the same meaning as before.
 
 The Kors Poster does not send any time information when it posts the point values.  BMON will timestamp the readings when they arrive at the BMON system.
+
+## General Instructions for Posting Data from Other Systems
+
+If your sensors are not one of the above types, you may still be able to use the BMON system if your sensor system can make HTTP requests containing the sensor data. There are currently two methods for storing sensor data into the BMON system.  The first method stores one sensor reading.  The second method allows you to store multiple sensor readings from one or more sensors.  Below are descriptions of those two methods.
+
+### Storing One Sensor Reading
+
+To store one sensor reading, you can make either a GET or a POST HTTP request.  The URL that the request should be made to is:
+
+    [URL of BMON site]/readingdb/reading/[Sensor ID]/store/
+
+Substitute the URL of the BMON site for `[URL of BMON site]`, and substitute the unique BMON Sensor ID for this sensor for the `[Sensor ID]` placeholder.  Here is a valid URL:
+
+    https://bms.ahfc.us/readingdb/reading/gview_dhw_temp/store/
+
+In this example, the BMON site URL is `https://bms.ahfc.us`, and the BMON Sensor ID for for this sensor is `gview_dhw_temp`; in order to see this data in the BMON system, you need to have a [[Sensor configured|Adding Buildings and Sensors]] with the `gview_dhw_temp` Sensor ID.  If sensor data is posted to the BMON system prior to configuring the Sensor, it will still be stored and will be visible once the Sensor is configured in BMON.
+
+Next, you need to add a query string containing additional data about this sensor reading.  The query string should be formatted like:
+
+    storeKey=[store key]&val=[sensor value]&ts=[date/time of reading]
+
+The `[store key]` has been discussed before and is the `BMSAPP_STORE_KEY` setting you created in the BMON settings file.  `[sensor value]` is the sensor's reading value that is being posted to the BMON database.  `[date/time of reading]` is the time of the sensor reading expressed in [[Coordinated Universal Time (UTC)|http://en.wikipedia.org/wiki/Coordinated_Universal_Time]].  The date/time should be entered as a string value, such as `Dec 3, 2014 10:03:45 PM`, but it must be properly [[URL encoded|http://en.wikipedia.org/wiki/Query_string#URL_encoding]].  The prior date string, encoded properly, should be transmitted as: `Dec+3%2C+2014+10%3A03%3A45+PM`.  The format of the date/time string is very flexible as the [[Python dateutil parser|https://labix.org/python-dateutil#head-a23e8ae0a661d77b89dfb3476f85b26f0b30349c]] is used.  All of the following strings are valid and parse to the same date/time.
+
+    December 3, 2014 10:03:45 PM
+    Dec 3, 2014 10:03:45 PM
+    12/3/2014 22:03:45
+
+Finally, inclusion of the `ts` query parameter just discussed is optional.  If it is not included, BMON will timestamp the sensor reading at the time it arrives at the BMON system.
+
+Here is a valid GET request that posts a `gview_dhw_temp` temperature reading of 125.3 occurring at Dec 3, 2014 10:03:45 PM UTC:
+
+    https://bms.ahfc.us/readingdb/reading/gview_dhw_temp/store/?storeKey=123abc&val=125.3&ts=Dec+3%2C+2014+10%3A03%3A45+PM
+
+The same request can be made with the POST method by sending a POST request to this URL:
+
+    https://bms.ahfc.us/readingdb/reading/gview_dhw_temp/store/
+
+and including this query string in the message body of the POST request:
+
+    storeKey=123abc&val=125.3&ts=Dec+3%2C+2014+10%3A03%3A45+PM
