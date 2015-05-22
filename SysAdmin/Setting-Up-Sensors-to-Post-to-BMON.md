@@ -22,6 +22,6 @@ On this screen, only one input needs to the entered, the `Connection Information
 
 and here is the general form:
 
-    <URL of BMON site>/readingdb/reading/{8}/store/?storeKey=<store key>&val={18}&ts={4}
+    [URL of BMON site]/readingdb/reading/{8}/store/?storeKey=[store key]&val={18}&ts={4}
 
-You need to substitute the web URL for your BMON site in the `<URL of BMON site>` placeholder, and you need to substitute your Store Key in the <store key> placeholder. When you [[installed BMON on the web server|How to Install BMON on a Web Server]], you created and entered the Store Key as the `BMSAPP_STORE_KEY` setting in the BMON settings file.
+You need to substitute the web URL for your BMON site in the `[URL of BMON site]` placeholder, and you need to substitute your Store Key in the `[store key]` placeholder. When you [[installed BMON on the web server|How to Install BMON on a Web Server]], you created and entered the Store Key as the `BMSAPP_STORE_KEY` setting in the BMON settings file.
