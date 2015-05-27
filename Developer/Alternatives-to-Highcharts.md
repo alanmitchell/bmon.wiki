@@ -1,3 +1,5 @@
+Here are some general notes and ideas on replacing Highcharts and Highstock with open-source alternatives.
+
 A number of comments on JavaScript charting packages at: https://news.ycombinator.com/item?id=5400477 (Lots of praise for HighCharts).
 
 * [NVD3](https://nvd3-community.github.io/nvd3/).  Has clickable legend items to toggle series.
