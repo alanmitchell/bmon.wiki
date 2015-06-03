@@ -28,7 +28,7 @@ A summary "Dashboard" can be created for any of the buildings in the BMON system
 
 [[images/sample_dashboard.png]]
 
-This document describes how the Dashboards are created.
+This document describes how Dashboards are created.
 
 ### [[Transform Expressions]]
 
@@ -48,4 +48,4 @@ The "Mini-Monitor" is an inexpensive data acquisition device built using the [[R
 
 ### [[System Capacity|System Performance with High Loading]]
 
-The BMON system was tested under high rates of sensor posts and chart/report requests.  Also, large amounts of historical data were present in the test.  This document describes the results of that testing.
+A stress test was done on the BMON system using high rates of sensor reading posts and chart/report requests.  Also, large amounts of historical data were present in the test.  This document describes the results of that testing.

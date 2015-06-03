@@ -1,6 +1,6 @@
 This document describes how to install the BMON application on a web server.  The specific steps shown here apply to installation on the [Webfaction Hosting Service](https://www.webfaction.com/), which has been used for the first two installations of the BMON application.  The general goals of each step of the installation are also decscribed, to assist installation on other hosting providers or a standalone server.
 
-The assumption here is that the system will be installed on a server running the Linux operating system, although installation on a Windows server is also possible (the `backup_db()` method in the [bmsdata.py](https://github.com/alanmitchell/bmon/blob/master/bmsapp/readingdb/bmsdata.py) file uses the `gzip` Linux utility, which can be installed on Windows through use of Cygwin).  The skills needed for installation are primarily:
+The assumption here is that BMON will be installed on a server running the Linux operating system, although installation on a Windows server is also possible (the `backup_db()` method in the [bmsdata.py](https://github.com/alanmitchell/bmon/blob/master/bmsapp/readingdb/bmsdata.py) file uses the `gzip` Linux utility, which can be installed on Windows through use of Cygwin).  The skills needed for installation are primarily:
 
 * Linux command line skills.
 * Some skill with [Python](https://www.python.org/) and the [Django web framework](https://www.djangoproject.com/) would be helpful, as the BMON application is a Python application built using the Django web framework. If you are using the Wefaction hosting services, these skills are not absolutely necessary, as step-by-step installation instructions for that hosting service are given below.  If you are *not* using the Webfaction hosting service, more Django and Python skills will be required, as the instructions below will need to be modified.
@@ -32,7 +32,7 @@ The steps in this section are patterned after the general [Webfaction documentat
 
 [[images/website_create.png]]
 
-* The click the `Save` button on the website screen to complete the application setup.
+* Click the `Save` button on the website screen to complete the application setup.
 
 * Test progress by going to your website URL (`https://bmon.ahfctest.webfactional.com` in this example) and you should get an "It Worked" page in response.  This may not function immediately, as some time is required for the server to process website configuration.
 
@@ -103,7 +103,7 @@ Django requires a `settings.py` file to provide essential information for runnin
 
         ./manage.py collectstatic
 
-* In order to use the Admin site for setting sensors and buildings, we need to create an admin user.  To do this, execute:
+* In order to use the Admin site for setting up sensors and buildings, we need to create an admin user.  To do this, execute:
 
         ./manage.py createsuperuser
 
@@ -144,7 +144,7 @@ It is useful, but optional, to define a couple aliases in your `.bashrc` file lo
 
 ## Steps for Upgrading the BMON Software
 
-The BMON software is continually being upgraded.  In order to update your installation to the latest release, follow these steps:
+Developers are frequently upgrading the BMON software on its main GitHub repository.  In order to update your installation to the latest version, follow these steps:
 
 * Open an SSH shell session to the server and move to the `$HOME/webapps/bmon_django/bmon` directory (or use the `cddj` alias if you defined one in your `.bashrc` file.)
 

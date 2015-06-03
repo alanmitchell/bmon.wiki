@@ -1,4 +1,4 @@
-This documents gives specific instructions on how to set up a couple different types of sensors to post their data to BMON system.  In addition, general documentation is given to allow other sensors to post to BMON if they have Internet access ability and the ability to use the HTTP protocol to export data.
+This documents gives specific instructions on how to set up a couple different types of sensors to post their data to BMON system.  In addition, general documentation is given to allow other types of sensors to post to BMON if they have Internet access ability and the ability to use the HTTP protocol to export data.
 
 Specific instructions are provided for:
 

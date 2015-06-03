@@ -2,11 +2,11 @@ To start using the BMON system, Sensors and Buildings must be added to the syste
 
 ## Logging into BMON's Admin Interface
 
-Adding sensors and general configuration of BMON occur through the *Admin* interface.  To access the Admin interface, navigate to `<site URL>/admin/` in your browser; for the AHFC BMON system, that URL is [[https://bms.ahfc.us/admin/]].  Once there, you will be presented with a Log In page.  During installation of BMON on the web server, a *super user* account was created; that username and password can be used to initially log into the system.  After the logging in as the superuser, you can create additional Users that can access the Admin interface, each with a different username, password, and editing privileges.  These new Users are created in the *Users* section of the Admin interface.
+Adding sensors and the general configuration of BMON occur through the *Admin* interface.  To access the Admin interface, navigate to `<site URL>/admin/` in your browser; for the AHFC BMON system, that URL is [[https://bms.ahfc.us/admin/]].  Once there, you will be presented with a Log In page.  During installation of BMON on the web server, a *super user* account was created; that username and password can be used to initially log into the system.  After the logging in as the superuser, you can create additional Users that can access the Admin interface, each with a different username, password, and editing privileges.  These new Users are created in the *Users* section of the Admin interface.
 
 ## Adding a Building
 
-Once logged in, the following screen should appear; click the *Buildings* link as shown to access the part of the Admin interface that allows you to configure buildings.
+Once logged in, the following screen should appear; click the *Buildings* link as shown below to access the part of the Admin interface that allows you to configure buildings.
 
 [[images/main_scr_config_bldg.png]]
 
@@ -105,10 +105,10 @@ There are more complicated uses of this input.  For example pulse counter sensor
 
 **Calculation order:**  This input is used with [[Calculated Fields]] and affects which calculations are done first.  For normal sensors or calculated fields where calculation order does not matter, the default value of 0 should be used.
 
-**Formatting Function Name:**  Sensors always report there values as numbers.  Sometimes these numbers really represent a state that is better displayed as a word or phrase.  For example, the alarm contacts on a Boiler will report a value of 1 when the Boiler has alarmed or gone off line and will report a 0 when the boiler is functioning properly.  It is more informative to see those values as "Alarm" and "OK".  This input can be used to provide this formatting.  There are number of functions available to convert reported values into more readable phrases.  Some of the most commonly used ones are:
+**Formatting Function Name:**  Sensors always report their values as numbers.  Sometimes these numbers really represent a state that is better displayed as a word or phrase.  For example, the alarm contacts on a Boiler will report a value of 1 when the Boiler has alarmed or gone off line and will report a 0 when the boiler is functioning properly.  It is more informative to see those values as "Alarm" and "OK".  This input can be used to provide this formatting.  There are number of functions available to convert reported values into more readable phrases.  Some of the most commonly used ones are:
 
 - **`alarm_formatter`**: Displays a 0 as `OK` and anything else as `Alarm`.  To use this function, simply type `alarm_formatter` into the `Formatting Function Name` input box.
-- **`on_off_formatter`**: Converts a 0 into `Off` and a 1 to `On`.
+- **`on_off_formatter`**: Converts a 0 into `Off` and a 1 to `On`.  Type `on_off_formatter` into the `Formatting Function Name` input box to use this formatting function.
 - **`occupied_formatter`**:  To be used with occupancy sensors.  Converts a 0 from the sensor to `Vacant` and a 1 to `Occupied`
 - There are a number of special status codes reported by the Burnham Alpine Boilers and the AERCO boilers, which are monitored by the [[Mini-Monitor]] setups.  These status codes have special formatting functions that are described in the [[Mini-Monitor]] documentation.
 
