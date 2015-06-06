@@ -5,7 +5,7 @@ Scott Waterman
 Email: swaterman at ahfc.us  
 Phone:  (907) 330-8195
 
-The primary software developer of the BMON application was:
+The primary software developer of the BMON application is:
 
 Alan Mitchell  
 [[Analysis North|http://analysisnorth.com]]  
