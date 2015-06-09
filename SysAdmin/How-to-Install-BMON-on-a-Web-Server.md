@@ -1,6 +1,6 @@
 This document describes how to install the BMON application on a web server.  The specific steps shown here apply to installation on the [Webfaction Hosting Service](https://www.webfaction.com/), which has been used for the first two installations of the BMON application.  The general goals of each step of the installation are also decscribed, to assist installation on other hosting providers or a standalone server.
 
-The assumption here is that BMON will be installed on a server running the Linux operating system, although installation on a Windows server is also possible (the `backup_db()` method in the [bmsdata.py](https://github.com/alanmitchell/bmon/blob/master/bmsapp/readingdb/bmsdata.py) file uses the `gzip` Linux utility, which can be installed on Windows through use of Cygwin).  The skills needed for installation are primarily:
+The assumption here is that BMON will be installed on a server running the Linux operating system, although installation on a Windows server is also possible (the `backup_db()` method in the [bmsdata.py](../blob/master/bmsapp/readingdb/bmsdata.py) file uses the `gzip` Linux utility, which can be installed on Windows through use of Cygwin).  The skills needed for installation are primarily:
 
 * Linux command line skills.
 * Some skill with [Python](https://www.python.org/) and the [Django web framework](https://www.djangoproject.com/) would be helpful, as the BMON application is a Python application built using the Django web framework. If you are using the Wefaction hosting services, these skills are not absolutely necessary, as step-by-step installation instructions for that hosting service are given below.  If you are *not* using the Webfaction hosting service, more Django and Python skills will be required, as the instructions below will need to be modified.
@@ -53,7 +53,7 @@ In this step, the Python code for the BMON project is installed and connected to
 
 * Clone the BMON project into this directory by executing:
 
-        git clone https://github.com/alanmitchell/bmon.git
+        git clone https://git.ahfc.us/energy/bmon.git
 
     You should now have a `bmon` directory containing the BMON software.
 

@@ -2,4 +2,4 @@ The "Mini-Monitor" is an inexpensive data acquisition device built using the [[R
 
 The Mini-Monitor was also programmed to read data directly from the AERCO BMS II Boiler Management System, which is a large commercial boiler controller.
 
-Documentation for the Mini-Monitor project is provided in a [[separate Wiki|https://github.com/alanmitchell/mini-monitor/wiki]].
+Documentation for the Mini-Monitor project is provided in a [separate Wiki](../../mini-monitor/wiki).

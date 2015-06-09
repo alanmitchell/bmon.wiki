@@ -22,7 +22,7 @@ This section describes how to install the BMON application on a web server, whic
 
 ## [[Developers|Developer Introduction]]
 
-This section provides documentation for developers who want to modify the code of the BMON system.  The source code of the project is internally documented with comments, but the documentation in this Wiki explains the overall structure of the application.  The GitHub repository holding the source code is [[located here|https://github.com/alanmitchell/bmon/]].
+This section provides documentation for developers who want to modify the code of the BMON system.  The source code of the project is internally documented with comments, but the documentation in this Wiki explains the overall structure of the application.  The GitHub repository holding the source code is [located here](../).
 
 ## [[Contact Info]]
 
