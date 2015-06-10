@@ -10,4 +10,11 @@ The primary software developer of the BMON application is:
 Alan Mitchell  
 [[Analysis North|http://analysisnorth.com]]  
 Email: analysisnorth at gmail.com  
-Phone: (907) 310-9124  
+Phone: (907) 310-9124
+
+Analysis North was a subcontractor to:
+
+Alaska Energy Engineering  
+Contact: Jim Rehfeldt  
+Email:  jim at alaskaenergy.us  
+Phone:  (907) 789-1226
