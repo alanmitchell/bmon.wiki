@@ -1,5 +1,3 @@
-(BMS III Contract, Task 16)
-
 This task involved investigation of how the building monitoring application will perform as the number of buildings, sensors, and historical readings grows.  In order to estimate the performance of the system under heavy loading, a simulation of 100 buildings and 20 sensors per building was performed.  The sensors were simulated as posting data every 10 minutes.  The simulation started with 10 years of historical data in the sensor reading database, which resulted in a sensor reading database of 20 GB in size.  For comparison, the current AHFC building monitoring database is 0.14 GB in size, so the simulated database is about 140 times larger.
 
 The web server configuration used in this test was similar to the configuration used currently to host both the AHFC and ANTHC monitoring web sites.  More details are provided on this configuration in a subsequent portion of this document.
