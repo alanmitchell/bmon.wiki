@@ -34,7 +34,9 @@ This section presents some further details on the Django Server application.  In
     └── bmsapp      : Django Template files
 ```
 
-### views.py Module
+The following sections describe some of the key modules used by the application.
+
+### views.py Module (root bmsapp directory)
 
 As is the convention in Django, the [views.py](../blob/master/bmsapp/views.py) module provides functions that are accessed by HTTP requests; the [urls.py module](../blob/master/bmsapp/urls.py) maps URLs to these functions.
 
