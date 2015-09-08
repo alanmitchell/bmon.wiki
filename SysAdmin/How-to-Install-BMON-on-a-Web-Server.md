@@ -53,7 +53,7 @@ In this step, the Python code for the BMON project is installed and connected to
 
 * Clone the BMON project into this directory by executing:
 
-        git clone https://git.ahfc.us/energy/bmon.git
+        git clone https://github.com/alanmitchell/bmon.git
 
     You should now have a `bmon` directory containing the BMON software.
 
