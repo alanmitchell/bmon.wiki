@@ -147,7 +147,11 @@ It is useful, but optional, to define a couple aliases in your `.bashrc` file lo
 
 Developers are frequently upgrading the BMON software on its main GitHub repository.  In order to update your installation to the latest version, follow these steps:
 
-* Open an SSH shell session to the server and move to the `$HOME/webapps/bmon_django/bmon` directory (or use the `cddj` alias if you defined one in your `.bashrc` file.)
+* Open an SSH shell session to the server.
+
+* Stop the Django application by navigating to the Apache bin directory, `/home/<username>/webapps/bmon_django/apache2/bin` and then executing the command `./stop`.
+
+* Move to the `$HOME/webapps/bmon_django/bmon` project directory (or use the `cddj` alias if you defined one in your `.bashrc` file.)
 
 * Execute a `git pull` command to update your local copy of the BMON software to the most recent version.
 
@@ -161,7 +165,7 @@ Developers are frequently upgrading the BMON software on its main GitHub reposit
 
     If there are new settings required, edit your `bmon/settings.py` file to include the new settings with appropriate values.
 
-* Restart the Django application by navigating to the Apache bin directory, `/home/<username>/webapps/bmon_django/apache2/bin` and then executing the command `./restart` (or use the `rsdj` alias if you defined one).
+* Restart the Django application by navigating to the Apache bin directory, `/home/<username>/webapps/bmon_django/apache2/bin` and then executing the command `./start`.
 
 ## Maintaining the Sensor Reading Database
 
