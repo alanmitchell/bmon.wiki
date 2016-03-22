@@ -24,6 +24,22 @@ Here are the inputs for entering a new building:
 
 **Current Operating Mode:**  (Optional) This input indicates the current operating mode of the building.  The input is only used when evaluating [[Sensor Alerts]], which are discussed elsewhere.  Until you start using Sensor Alerts, you can leave this input at its default value, '------'.
 
+**Additional Building Documentation:** (Optional)  This input allows for images, links, and other additional building-wide notes to be entered using Markdown syntax.  These images, links, or notes will be displayed at the bottom of the page on the *Current Sensor Values* report as well as the *Dashboard* report, if configured.  
+
+There are many great resources online for learning to use Markdown syntax, including [this tutorial](http://www.markdowntutorial.com/).  The two most important features for building documentation are adding in web-links and links to images.  
+
+To add a web link, simply type in:
+
+    [link text](http://www.enter_your_web_link_here.com)
+
+Note that you *must* include the url prefix (e.g. http://) in your links.
+
+Adding a link to a picture is similar, but with an added exclamation point before the link syntax:
+
+    ![link text](https://your_image_link_here.com)
+
+If your documents and images aren't already hosted somewhere on the web, google drive offers an easy and free way to host things online.  First, if you don't already have an account, you will need to [create one](https://www.google.com/drive/).  Then, you will need to [upload](https://support.google.com/drive/answer/2424368?hl=en) the pictures or documents to google drive.  Lastly, you will need to make the link public, share it, and paste it to [gdurl.com](http://gdurl.com/) as detailed in this [1-minute how-to video](https://www.thegooru.com/how-to-host-an-image-from-google-drive/)
+
 **Latitude** and **Longitude:**  The BMON system allows viewing of the monitored buildings on a Map.  Enter the Latitude and Longitude of the building, in decimal format, so it is properly placed on the map.  You can determine the lat/lon of a building from Google Maps using [[these instructions|https://support.google.com/maps/answer/18539?hl=en]].
 
 **Time Zone of Facility:**  Enter the timezone where the building is located, for example "US/Alaska".  The list of valid time zones comes from the Olson Timezone database and is [[available here|http://en.wikipedia.org/wiki/List_of_tz_database_time_zones]].
@@ -88,6 +104,12 @@ An example of a Monnit Sensor ID is `29938`.  If the sensor is a 1-wire temperat
 **Title:**  The Title input is the descriptive name of the sensor and is the name displayed to users of the system.  An example is `Boiler Supply Temp`.  The Title must be 50 characters or less.  You do not need to include the building name in the Title, as that will be displayed separately.
 
 **Unit:**  Select the units for this sensor's values, such as `temperature: deg F`.  A number of different Unit types are available, but you can easily add others by clicking the green plus symbol to the right of the dropdown box.  When adding a new Unit, you are asked for the `Unit Label`  (deg F in the above example) and the `Measurement Type` (temperature in the above example).  Any Units you add will be permanently available for other sensors.
+
+**Please enter descriptive notes about the sensor:**  This section allows descriptive notes to be added for each sensor.  These notes will be shown to the user on the *Current Sensor Values* page when the mouse hovers over the sensor, as shown below.
+
+[[images/sensor_notes.png]]
+
+This section should be used to give additional information to the user, such as the specific location of the sensor, the type of sensor, and any details about the measurements.  The default text that will be shown to the user if nothing is entered in this field is "No sensor notes available."  
 
 **Calculated Field:**  For a sensor that is posting values to the BMON system, this checkbox should not be checked.  If the "sensor" you are adding is actually calculated from other sensor values or is acquired from the Internet, then this box should be checked and you should refer to [[this document|Calculated Fields]] for information on how to create Calculated Fields.
 
