@@ -113,7 +113,7 @@ The JSON object has two name/value pairs.  The first name is the `storeKey`, and
 
     [1432327040, "28.FFFA1C031400", 71.788]
 
-The `1432327040` element is the UTC timestamp of the sensor reading, expressed as a [[Unix timestamp|http://www.unixtimestamp.com/]]  (number of seconds since January 1, 1970).  If you send a timestamp with fractional seconds, BMON will truncate to an integer value.  The `"28.FFFA1C031400"` element is the unique BMON Sensor ID surrounded in double-quotes.  The `71.788` is the actual sensor reading and must be a number.  There can be as many sensor readings (each a 3-element array) as you need.
+The `1432327040` element is the UTC timestamp of the sensor reading, expressed as a [[Unix timestamp|http://www.unixtimestamp.com/]]  (number of seconds since January 1, 1970).  If you send a timestamp with fractional seconds, BMON will truncate to an integer value. If the timestamp is the JSON value *null*, the current time will be used for the timestamp. The `"28.FFFA1C031400"` element is the unique BMON Sensor ID surrounded in double-quotes.  The `71.788` is the actual sensor reading and must be a number.  There can be as many sensor readings (each a 3-element array) as you need.
 
 If the Post was entirely successful, you receive a response like:
 
