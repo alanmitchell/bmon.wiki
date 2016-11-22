@@ -56,6 +56,8 @@ produced by the script.
 
 The rest of this page is used to document the currently available Periodic Scripts in BMON.
 
+*To Do: Developing New Periodic Scripts*
+
 ## Collect Data from Ecobee Thermostats
 
 The `ecobee` Periodic Script collects sensor data from a set of 
@@ -74,8 +76,23 @@ was motion detected in the last half hour).
 The script collects and then stores this data in the BMON sensor reading database 
 for display through the normal BMON application.
 
-*Authorization Process*
+#### Ecobee Authorization Process
 
-*How to Configure Script*
+Before BMON is allowed to pull data from an Ecobee account, two things must happen:
+- A API Key must be obtained by a Ecobee-registered [[developer|https://www.ecobee.com/developers/]].  This key
+must be entered into the [[BMON Django Settings file|How to Install BMON on a Web Server]] as the
+`BMSAPP_ECOBEE_API_KEY` settings entry.  This is a one-time procedure for BMON web server application.
+- For each Ecobee account where data extraction is desired, the owner of the account must
+authorize and add the BMON application to their Ecobee account.  To do this:
+    - Surf to the "ecobee_auth" web page in the BMON application.  For example, here is the page
+    for the copy of BMON installed on the Analysis North server:  https://bmon.analysisnorth.com/ecobee_auth/ 
+    - The page will generate a 4-character PIN that is entered into the Ecobee account.  
+    Follow the explicit instructions on `ecobee_auth` BMON page to complete the process.  
+    Here is an example of that page that generates the 4-character PIN:
+    
+[[images/ecobee_pin.png]]
 
-*IDs for collected readings*
+
+*To Do: How to Configure Script*
+
+*To Do: IDs for collected readings*
