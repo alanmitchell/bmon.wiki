@@ -38,6 +38,10 @@ Some sensors do not send data in a format that you would like to display.  Or, s
 
 You may want to calculate a value from multiple different sensors or have one sensor display its value in two different ways.  "Calculated Fields" serve this need.  Also, Calculated Fields can be used to acquire data from Internet weather services instead of installing your own sensors.
 
+### [[Periodic Scripts]]
+
+Sometimes a process needs to occur repeatedly on a periodic basis.  Often this is used to acquire data from a piece of equipment or a server connected to the Internet.  It also could be used to create and send a report or perform a maintenance operation.  The *Periodic Script* feature of BMON can be used for this purpose.  There are some periodic scripts that are already available in BMON (such as to acquire data from Ecobee thermostats), and it is possible for a developer to create new scripts that will be periodically run by BMON.
+
 ### [[Archiving Data|Archiving and Analyzing Data from the System]]
 
 This document explains how sensor data is stored in BMON and how it can be archived or exported from the system for analysis elsewhere (basic knowledge of database systems is required).  The document is also useful if you need to clean-up or remove data from the system.

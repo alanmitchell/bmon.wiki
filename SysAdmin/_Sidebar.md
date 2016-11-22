@@ -8,6 +8,7 @@
 - [[Creating a Dashboard]]
 - [[Transform Expressions]]
 - [[Calculated Fields]]
+- [[Periodic Scripts]]
 - [[Archiving Data|Archiving and Analyzing Data from the System]]
 - [[Mini-Monitor|Mini Monitor]]
 - [[System Capacity|System Performance with High Loading]]
