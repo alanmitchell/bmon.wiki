@@ -1,8 +1,13 @@
 There are a number of tasks that are useful to run on a periodic basis, such as:
 
-- Acquiring a batch of new data from a piece of equipment or server connected to the Internet.
+- Acquiring a batch of new sensor readings or data to store in BMON from  
+a piece of equipment or server connected to the Internet.
 - Creating and sending a report on a periodic basis.
 - Performing a maintenance task.
+
+There is currently one Periodic Script available in BMON: a script to collect
+tempeature and other data from Ecobee thermostats.  That Script is documented
+further down this page.
 
 The *Periodic Script* feature of BMON can be used for this purpose.  To set up a periodic script,
 go to the Home screen in the BMON Admin interface and select *Periodic Scripts":
@@ -48,3 +53,29 @@ the script, they will display here.
 After configuring the Script, click the "SAVE" button in the lower right corner of the screen
 to finalize your script.  You can return to this screen to examine the most current Script Results
 produced by the script.
+
+The rest of this page is used to document the currently available Periodic Scripts in BMON.
+
+## Collect Data from Ecobee Thermostats
+
+The `ecobee` Periodic Script collects sensor data from a set of 
+[[Ecobee Thermostats|https://www.ecobee.com/]] belonging to one Ecobee account. The script
+is capable of collecting the following sensor data:
+
+- Actual Temperature at the main Thermostat.
+- Desired Heating Temperature (the heating "setpoint" temperature).
+- Relative Humidity at the main Thermostat.
+- Occupancy Status at the main Thermostat (reads "Occupied" if there
+was motion detected in the last half hour).
+- The fraction of time that the Thermostat was calling for heat during each 5 minute interval.
+- The Acutal Temperatures at any remote sensors associated with the thermostat.
+- The Occupancy status at any remote sensors associated with the thermostat.
+
+The script collects and then stores this data in the BMON sensor reading database 
+for display through the normal BMON application.
+
+*Authorization Process*
+
+*How to Configure Script*
+
+*IDs for collected readings*
