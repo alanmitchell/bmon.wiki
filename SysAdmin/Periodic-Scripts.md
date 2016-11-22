@@ -86,8 +86,9 @@ must be entered into the [[BMON Django Settings file|How to Install BMON on a We
 not the owner of the Ecobee account.
 - For each Ecobee account where data extraction is desired, the *owner* of the account must
 authorize and add the BMON application to their Ecobee account.  To do this:
-    - Surf to the "ecobee_auth" web page in the BMON application.  For example, here is the page
-    for the copy of BMON installed on the Analysis North server:  https://bmon.analysisnorth.com/ecobee_auth/
+    - Surf to the "ecobee_auth" web page in the BMON application.  For example, here is the URL
+    address to the page for BMON on the Analysis North server: https://bmon.analysisnorth.com/ecobee_auth/
+    Substitute the correct base URL for your server.
     - The page will generate a 4-character PIN that needs to be entered into the Ecobee account.
     Follow the explicit instructions on `ecobee_auth` BMON page to complete the process.
     Here is an example of the `ecobee_auth` page that generates the 4-character PIN:
@@ -97,9 +98,29 @@ authorize and add the BMON application to their Ecobee account.  To do this:
 [[images/ecobee_auth_tokens.png]]
     - Use your mouse to select and then copy the `access_token` and `refresh_token` text in the white box.
     Paste this text into the "Script Parameters in YAML form" input box for the Periodic Script you
-    are setting up.  Here is an example of how the inputs should look for the Period Script:
+    are setting up.  Here is an example of how the inputs should look for the Periodic Script:
 [[images/ecobee_auth_inputs.png]]
 
-*To Do: How to Configure Script*
+The script above will collect data from *all* of the thermostats in the Ecobee Account 
+that went through the authorization process.  Currently, there is no limit on the
+number of thermostats that can be added to one Ecobee account.  If you wish to collect 
+data from other Ecobee accounts, you need to set up a separate Periodic Script for each
+account.  Each account will have to go through the authorization process described above,
+and separte tokens will be created for each account.
+
+The initial authorization tokens that were acquired through the above process will expire.
+BMON knows how to acquire fresh tokens and will do so without any intervention by a user.
+Because the intial tokens acquired above are quickly invalid, BMON deletes those tokens out
+of the "Script Parameters" input box.  If you re-open the Periodic Script configuration screen,
+you will see that the `access_token` and `refresh_token` entries are gone.  This is not cause
+for alarm, as BMON internally has the new tokens stored.
+
+If the Account owner removes the BMON Application from the Ecobee account, or if some other
+authorization problem occurs, you will have to re-use the `ecobee_auth` page to acquire
+new tokens.  Enter the new tokens into the "Script Parameters" input box to
+restore BMON's access to the Ecobee account.
+
+#### Other Notes on Ecobee Configuration
+
 
 *To Do: IDs for collected readings*
