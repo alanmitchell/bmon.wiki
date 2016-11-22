@@ -76,7 +76,7 @@ was motion detected in the last half hour).
 The script collects and then stores this data in the BMON sensor reading database 
 for display through the normal BMON application.
 
-#### Ecobee Authorization Process
+### Ecobee Authorization Process
 
 Before BMON is allowed to pull data from an Ecobee account, two things must happen:
 
@@ -106,7 +106,7 @@ that went through the authorization process.  Currently, there is no limit on th
 number of thermostats that can be added to one Ecobee account.  If you wish to collect 
 data from other Ecobee accounts, you need to set up a separate Periodic Script for each
 account.  Each account will have to go through the authorization process described above,
-and separte tokens will be created for each account.
+and separate tokens will be created for each account.
 
 The initial authorization tokens that were acquired through the above process will expire.
 BMON knows how to acquire fresh tokens and will do so without any intervention by a user.
@@ -120,7 +120,7 @@ authorization problem occurs, you will have to re-use the `ecobee_auth` page to 
 new tokens.  Enter the new tokens into the "Script Parameters" input box to
 restore BMON's access to the Ecobee account.
 
-#### Other Notes on Ecobee Configuration
+### Other Notes on Ecobee Configuration
 
 
 *To Do: IDs for collected readings*
