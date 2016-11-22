@@ -79,14 +79,16 @@ for display through the normal BMON application.
 #### Ecobee Authorization Process
 
 Before BMON is allowed to pull data from an Ecobee account, two things must happen:
+
 - A API Key must be obtained by a Ecobee-registered [[developer|https://www.ecobee.com/developers/]].  This key
 must be entered into the [[BMON Django Settings file|How to Install BMON on a Web Server]] as the
-`BMSAPP_ECOBEE_API_KEY` settings entry.  This is a one-time procedure for BMON web server application.
-- For each Ecobee account where data extraction is desired, the owner of the account must
+`BMSAPP_ECOBEE_API_KEY` settings entry.  This is a one-time procedure done by the BMON System Administrator,
+not the owner of the Ecobee account.
+- For each Ecobee account where data extraction is desired, the *owner* of the account must
 authorize and add the BMON application to their Ecobee account.  To do this:
     - Surf to the "ecobee_auth" web page in the BMON application.  For example, here is the page
     for the copy of BMON installed on the Analysis North server:  https://bmon.analysisnorth.com/ecobee_auth/ 
-    - The page will generate a 4-character PIN that is entered into the Ecobee account.  
+    - The page will generate a 4-character PIN that needs to be entered into the Ecobee account.  
     Follow the explicit instructions on `ecobee_auth` BMON page to complete the process.  
     Here is an example of that page that generates the 4-character PIN:
     
