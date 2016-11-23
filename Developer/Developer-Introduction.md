@@ -4,6 +4,9 @@ This section of the Wiki is aimed at developers who wish to better understand an
 
 This document describes the overall structure of the BMON application.  It also indicates the location of key elements of the BMON code and describes generally the implementation approach.
 
-## [[Alternatives to Highcharts]]
+## [[Writing Periodic Scripts]]
 
-BMON uses the [[Highcharts|http://www.highcharts.com/]] and [[Highstock|http://www.highcharts.com/products/highstock]] Javascript charting libraries to render graphs and other visualizations in the User's browser.  Unfortunately the library is not open source and has [[licensing requirements|http://shop.highsoft.com/highcharts.html]].  This document contains notes about possible alternatives to the Highcharts and Highstock to possibly convert BMON to a fully open-source application.
+[[Periodic Scripts]] are useful for running tasks that need occur on a 
+repeated basis.  These scripts can be used to collect data from external
+sources, run reports, or perform maintenance tasks.  This document describes
+how a Developer can write custom Periodic Scripts to be run by BMON.
