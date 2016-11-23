@@ -70,7 +70,7 @@ is capable of collecting the following sensor data:
 - Occupancy Status at the main Thermostat (reads "Occupied" if there
 was motion detected in the last half hour).
 - The fraction of time that the Thermostat was calling for heat during each 5 minute interval.
-- The Acutal Temperatures at any remote sensors associated with the thermostat.
+- The Actual Temperatures at any remote sensors associated with the thermostat.
 - The Occupancy status at any remote sensors associated with the thermostat.
 
 The script collects and then stores this data in the BMON sensor reading database 
@@ -122,5 +122,55 @@ restore BMON's access to the Ecobee account.
 
 ### Other Notes on Ecobee Configuration
 
+Here are some other notes on configuration of the Ecobee Periodic Script.
 
-*To Do: IDs for collected readings*
+For the `File name of script` input, the value must be `ecobee`.  A good use  for
+the `Optional Description` input is to put the name of the Ecobee Account that is
+accessed by the script.  For the `How often should script run` input, the best value
+is "10 min", because the Ecobee API server returns data from three sequential 5-minute 
+intervals, totalling 15 minutes of data.  Polling the server every 10 minutes ensures
+that the server will be polled at least once during every 15-minute interval.
+
+For the `Script Parameters in YAML form` input, there is currently only one
+possible parameter other than the intital `access_token` and `refresh_token` parameters
+that are entered during the authorization process described above.  That one
+parameter is:
+
+**include_occupancy**:  Possible values are `True` or `False`.  If the parameter is set
+to `True`, the script will collect that occupancy values reported by the occupancy sensor
+in in the main thermostat and the occupancy values reported by any remote thermostats.  For
+Ecobee3 Lite thermostats, no occupancy sensors are present, so no occupancy values 
+can be collected, irrespective of the `include_occupancy` parameter value.
+
+After the Ecobee Periodic Script is properly configured and saved, collection of Ecobee
+data will begin.  Successfully collected sensor readings will be stored in the BMON sensor
+reading database.  However, these readings will not be displayed in the BMON graphing and
+report interface until each individual sensor is configured in the BMON system.  See the 
+"Adding Sensors" section in the [[Add Buildings & Sensors|Adding Buildings and Sensors]] document
+for the process of adding a sensor into the BMON system.  This process assigns an understandable
+name to the sensor, puts the sensor in an appropriate Sensor Group, and assigns the sensor to
+one or more buildings.
+
+When adding a sensor to the BMON system, the sensor's ID must be entered into the 
+`Sensor ID, or Calculated Field ID` input.  For each of the
+sensor readings collected by the Ecobee script, a Sensor ID is created.  The table
+below shows an example of the Sensor ID's that are created by script.  This table is based
+on an Ecobee Thermostat **serial number of** `311015614158` and a **Remote Sensor code** (found 
+on the back of the remote sensor) of `CK2W`.  Your actual Sensor IDs will be
+based on your Thermmostat Serial Number and your Remote Sensor Codes.
+
+| Sensor ID | Reading Type |
+|-----------|--------------|
+| 311015614158_temp | Actual Temperature at Main Thermostat, deg F |
+| 311015614158_heat_setpoint | Desired Temperature (heating setpoint), deg F |
+| 311015614158_heat1_run | Fraction of the time that the thermostat called for heat during the 5 minute interval |
+| 311015614158_rh | Relative Humidity measured at the main thermostat, % |
+| 311015614158_occup | 1 if motion was sensed at the main thermostat during the last half hour, 0 if no motion. |
+| 311015614158_CK2W_temp | Actual Temperature at the remote sensor, deg F | 
+| 311015614158_CK2W_occup | 1 if motion was sensed at the remote sensor during the last half hour, 0 if no motion. |
+
+The occupancy readings are only included if `include_occupancy` is set to True 
+in the Script Parameters.  The Remote Sensor values are repeated for every 
+remote sensor associated with the thermostat.  Remote Sensors are not supported
+by the Ecobee3 Lite thermostat.
+
