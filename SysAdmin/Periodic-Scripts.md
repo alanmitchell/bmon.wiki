@@ -165,9 +165,9 @@ based on your Thermmostat Serial Number and your Remote Sensor Codes.
 | 311015614158_heat_setpoint | Desired Temperature (heating setpoint), deg F |
 | 311015614158_heat1_run | Fraction of the time that the thermostat called for heat during the 5 minute interval |
 | 311015614158_rh | Relative Humidity measured at the main thermostat, % |
-| 311015614158_occup | 1 if motion was sensed at the main thermostat during the last half hour, 0 if no motion. |
+| 311015614158_occup | Occupancy at main thermostat. 1 if motion was sensed during the last half hour, 0 if no motion. |
 | 311015614158_CK2W_temp | Actual Temperature at the remote sensor, deg F | 
-| 311015614158_CK2W_occup | 1 if motion was sensed at the remote sensor during the last half hour, 0 if no motion. |
+| 311015614158_CK2W_occup | Occupancy at remote sensor. 1 if motion was sensed during the last half hour, 0 if no motion. |
 
 The occupancy readings are only included if `include_occupancy` is set to True 
 in the Script Parameters.  The Remote Sensor values are repeated for every 
