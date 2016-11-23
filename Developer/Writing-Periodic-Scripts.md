@@ -5,6 +5,9 @@ page for more detail on their uses and configuration in BMON.  The intent of
 this page is to provide some guidance to Developers wishing to write a custom 
 Periodic Script that can be run by BMON.
 
+When writing a custom Periodic Script, it is helpful to look at an example
+script.  The `bmon/bmsapp/periodic_scripts/ecobee.py` is one such example.
+
 ### Basic Requirements of a Custom Periodic Script
 
 There are a few requirements for a custom Periodic Script:
@@ -103,5 +106,37 @@ run(account_num=1845236,
     auth_key='x4ab72i')
 ```
 
+### The Return Value from the `run()` Function
+
+There are a few different purposes for the Python dictionary that is returned
+from the `run()` function:
+
+- As stated before, values in that dictionary are passed as arguments to the
+next call to the `run()` function.  This can be useful for tracking things like
+the time or ID of the last record extracted from a data source, so that future
+calls only extract newer data. (Note that storing the same sensor reading 
+multiple times in BMON does *not* cause an error.)
+- The values returned by `run()` are displayed in the Django Admin interface,
+so are useful for deubgging script problems or displaying status messages.  The values
+appear in the `Script results in YAML form` field on the form used to configure
+the Periodic Script. The exception to this are the values that appear in the special
+`hidden` key in the return dictionary; they are not displated in the configuration
+form, but are passed to the next call to the `run()` function.  This feature is useful
+for storing authorization keys that should not be readily viewed by the System
+Administrator.
+- Sensor readings acquired by the Periodic Script can be returned in the special
+`readings` key in the return dictionary, and these readings will be automically stored
+in the BMON sensor reading database (more detail later).
+- A list of Script Parameter names can be returned in the special `delete_params` key,
+and these parameters will automatically be deleted from the `Script Parameters in YAML form`
+input on the Periodic Script configuration form.  This can useful for deleting out
+authorization keys that are no longer valid or should be hidden from the System Administrator.
+An example use of the `delete_params` key in a return dictionary is:
+`{'last_record': 2389, 'delete_params': ['access_token', 'refresh_token']}`.  After
+this dictionary is returned, the script parameters `access_token` and `refresh_token`
+will be deleted from the `Script Parameters in YAML form` input, if they exist
+there.  Also, this `delete_params` key/value pair will *not* be passed to the
+next call of the `run()` function and will not be displayed in the Script Results field
+in the Admin interface.
 
 
