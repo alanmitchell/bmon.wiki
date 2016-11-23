@@ -30,7 +30,7 @@ def run(account_num='', units='metric', **kwargs):
 When the `run()` function is called, it is passed a number of keyword
 arguments, and the arguments are generated from these sources:
 
-**The `Script Parameters in YAML form` input from the Periodic Script
+1) The `Script Parameters in YAML form` input from the Periodic Script
 configuration inputs.  As an example, if the Script Parameters input is:
 
 ```yaml
@@ -41,5 +41,25 @@ include_occupancy: True
 the `run()` function will be called with these arguments:
 
 ```python
-run(account_num=1845236, include_occupancy=True, ...)
+run(account_num=1845236, include_occupancy=True)
 ```
+
+2) The Results returned from the prior run of the Script.  As discussed 
+in more detail below, the Periodic Script returns a Python dictionary.
+Each one of the key/value pairs in that dictionary are converted to
+keyword arguments and passed to the next run of the script.  Continuing
+the example above, if the Script returned the following Python dictionary:
+
+```python
+{'last_record': 2389, 'last_run_ts': 143234423}
+```
+
+the next call to the `run()` function of the Periodic Script would 
+look like this:
+
+```python
+run(account_num=1845236, include_occupancy=True, last_record=2389, last_run_ts=143234423)
+```
+
+This shows the arguments generated from the two sources mentioned so far.
+
