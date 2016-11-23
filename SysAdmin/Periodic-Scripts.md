@@ -173,4 +173,3 @@ The occupancy readings are only included if `include_occupancy` is set to True
 in the Script Parameters.  The Remote Sensor values are repeated for every 
 remote sensor associated with the thermostat.  Remote Sensors are not supported
 by the Ecobee3 Lite thermostat.
-
