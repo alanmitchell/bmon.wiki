@@ -31,7 +31,7 @@ Periodic Script configuration inputs.  The `run()` function in that file
 is called at the periodic interval specified when the BMON System 
 Administrator configures the script.
 Here is the minimum signature of the `run()` function, which must allow 
-for arbitrary keyword:
+for arbitrary keyword arguments:
 
 ```python
 def run(**kwargs):
@@ -49,7 +49,7 @@ def run(account_num='', units='metric', **kwargs):
 When the `run()` function is called, it is passed a number of keyword
 arguments, and the arguments are generated from these sources:
 
-1) The `Script Parameters in YAML form` input from the Periodic Script
+1) **The `Script Parameters in YAML form` input** from the Periodic Script
 configuration inputs.  As an example, if the Script Parameters input is:
 
 ```yaml
@@ -63,7 +63,7 @@ the `run()` function will be called with these arguments:
 run(account_num=1845236, include_occupancy=True)
 ```
 
-2) The Results returned from the prior run of the Script.  As discussed 
+2) **The Results returned from the prior run of the Script.**  As discussed 
 in more detail below, the Periodic Script returns a Python dictionary.
 Each one of the key/value pairs in that dictionary are converted to
 keyword arguments and passed to the next run of the script.  Continuing
@@ -82,8 +82,8 @@ run(account_num=1845236, include_occupancy=True, last_record=2389, last_run_ts=1
 
 This example shows the arguments combined from the two sources mentioned so far.
 
-3) There is special treatment of return values that are in the `hidden`
-key of the return dictionary.  The purpose of the `hidden` key is 
+3) There is **special treatment of return values that are in the `hidden`
+key of the return dictionary**.  The purpose of the `hidden` key is 
 discussed in more detail below, but the return values in that key are
 processed differently than other keys.  The `hidden` key should contain
 another dictionary of key/value pairs, and those key/value pairs are 
@@ -142,8 +142,8 @@ in the Admin interface.
 A common use of a Periodic Script is to collect sensor readings from an external source.  A
 special feature has been built into the Periodic Script framework to allow for easy
 storage of those collected readings.  If the Script returns the sensor readings as a list
-of 3-element-tuples, with this stored in the `readings` key of the return dictionary,
-the readings will be stored in BMON's sensor reading database.  Here is an example
+of 3-element-tuples, and that list is stored in the `readings` key of the return dictionary,
+the readings will automatically be stored in BMON's sensor reading database.  Here is an example
 return dictionary that contains three sensor readings that will be stored by BMON:
 
 ```python
@@ -153,13 +153,13 @@ return dictionary that contains three sensor readings that will be stored by BMO
 }
 ```
 
-Each reading is stored in a 3-element tuple of this format:
+Each reading is formatted in a 3-element tuple:
 
 ```
 (Unix Timestamp of reading, Sensor ID, Reading Value)
 ```
 
-These reading values are not displayed the `Script Results` field of the configuration
+These reading values are not displayed in the `Script Results` field of the configuration
 screen, but the storage message returned by the BMON sensor reading database is
 displayed.  Here is an example:
 
@@ -176,6 +176,6 @@ as well.
 
 Note that the Periodic Script can collect sensor readings and have them stored in
 the BMON sensor reading database.  However, those readings will not be displayed in
-charts and reports without configuring each Sensor ID in the `Sensors` table in
+charts and reports without configuring each Sensor ID in the `Sensors` table using
 the Admin interface.  This process is described in the "Adding Sensors" section 
 of the [[Add Buildings & Sensors|Adding Buildings and Sensors]] document.
