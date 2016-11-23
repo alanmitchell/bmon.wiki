@@ -165,7 +165,7 @@ displayed.  Here is an example:
 
 [[images/script_results.png]]
 
-The `reading_insert_message` indicates that on the last run of this Periodic Script
+The `reading_insert_message` indicates that on the last run of this Periodic Script,
 15 readings were collected and stored in the BMON sensor reading database.
 
 The Script Results example above also shows some other data that is added to
@@ -173,3 +173,9 @@ the Script Results for display to the System Admin.  The time when the script ra
 last is shown, and the amount of time required to run the script is shown.  Had an 
 error been raised by the script, the traceback from that error would be shown here
 as well.
+
+Note that the Periodic Script can collect sensor readings and have them stored in
+the BMON sensor reading database.  However, those readings will not be displayed in
+charts and reports without configuring each Sensor ID in the `Sensors` table in
+the Admin interface.  This process is described in the "Adding Sensors" section 
+of the [[Add Buildings & Sensors|Adding Buildings and Sensors]] document.
