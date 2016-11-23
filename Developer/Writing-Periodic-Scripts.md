@@ -139,4 +139,37 @@ there.  Also, this `delete_params` key/value pair will *not* be passed to the
 next call of the `run()` function and will not be displayed in the Script Results field
 in the Admin interface.
 
+A common use of a Periodic Script is to collect sensor readings from an external source.  A
+special feature has been built into the Periodic Script framework to allow for easy
+storage of those collected readings.  If the Script returns the sensor readings as a list
+of 3-element-tuples, with this stored in the `readings` key of the return dictionary,
+the readings will be stored in BMON's sensor reading database.  Here is an example
+return dictionary that contains three sensor readings that will be stored by BMON:
 
+```python
+{ 'readings': [(1479769950, '311015614158_temp', 70.1),
+               (1479769950, '311015614158_heat_setpoint', 69.0),
+               (1479769950, '311015614158_rh', 23)]
+}
+```
+
+Each reading is stored in a 3-element tuple of this format:
+
+```
+(Unix Timestamp of reading, Sensor ID, Reading Value)
+```
+
+These reading values are not displayed the `Script Results` field of the configuration
+screen, but the storage message returned by the BMON sensor reading database is
+displayed.  Here is an example:
+
+[[images/script_results.png]]
+
+The `reading_insert_message` indicates that on the last run of this Periodic Script
+15 readings were collected and stored in the BMON sensor reading database.
+
+The Script Results example above also shows some other data that is added to
+the Script Results for display to the System Admin.  The time when the script ran
+last is shown, and the amount of time required to run the script is shown.  Had an 
+error been raised by the script, the traceback from that error would be shown here
+as well.
