@@ -54,9 +54,9 @@ After configuring the Script, click the "SAVE" button in the lower right corner 
 to finalize your script.  You can return to this screen to examine the most current Script Results
 produced by the script.
 
-The rest of this page is used to document the currently available Periodic Scripts in BMON.
-
-*To Do: Developing New Periodic Scripts*
+The rest of this page is used to document the currently available Periodic 
+Scripts in BMON. If you are a Developer and want to develop custom Periodic
+Scripts, see the documentation at the [[Writing Periodic Scripts]] page.
 
 ## Collect Data from Ecobee Thermostats
 
