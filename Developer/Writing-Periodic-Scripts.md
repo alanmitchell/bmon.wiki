@@ -106,6 +106,10 @@ run(account_num=1845236,
     auth_key='x4ab72i')
 ```
 
+If the same keyword argument appears in more than one of the above sources, the highest priority
+is `Script Parameters in YAML form`, then visible results from the prior run of the script, and
+finally hidden results from the prior run of the script.
+
 ### The Return Value from the `run()` Function
 
 There are a few different purposes for the Python dictionary that is returned
@@ -123,7 +127,8 @@ the Periodic Script. The exception to this are the values that appear in the spe
 `hidden` key in the return dictionary; they are not displated in the configuration
 form, but are passed to the next call to the `run()` function.  This feature is useful
 for storing authorization keys that should not be readily viewed by the System
-Administrator.
+Administrator.  The feature is also useful if some of the return values from the script would be
+confusing or not useful if viewed in the System Admin interface.
 - Sensor readings acquired by the Periodic Script can be returned in the special
 `readings` key in the return dictionary, and these readings will be automically stored
 in the BMON sensor reading database (more detail later).
