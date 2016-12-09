@@ -256,5 +256,5 @@ characters, and converts all letters to lower case.
 
 In order to see these sensors in the normal data display and analysis portion
 of BMON, they must be added to the `Sensors` table in the BMON Admin interface.
-This process is documented in the "Adding Sensors" section of the [[Adding
-Buildings and Sensors]] page.
+This process is documented in the "Adding Sensors" section of the 
+[[Adding Buildings and Sensors]] page.
