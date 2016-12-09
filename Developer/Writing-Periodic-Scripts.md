@@ -6,7 +6,8 @@ this page is to provide some guidance to Developers wishing to write a custom
 Periodic Script that can be run by BMON.
 
 When writing a custom Periodic Script, it is helpful to look at an example
-script.  The `bmon/bmsapp/periodic_scripts/ecobee.py` is one such example.
+script.  The `bmon/bmsapp/periodic_scripts/okofen.py` is one such example.  A somewhat
+more complicated example is `bmon/bmsapp/periodic_scripts/ecobee.py`.
 
 ### Basic Requirements of a Custom Periodic Script
 

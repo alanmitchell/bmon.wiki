@@ -173,3 +173,19 @@ The occupancy readings are only included if `include_occupancy` is set to True
 in the Script Parameters.  The Remote Sensor values are repeated for every 
 remote sensor associated with the thermostat.  Remote Sensors are not supported
 by the Ecobee3 Lite thermostat.
+
+## Collect Data from Okofen Wood Pellet Boilers
+
+Wood pellet boilers manufactured by [[Okofen|http://www.okofen.co.uk/]] have a data collection system
+that can be accessed from the Internet.  A BMON Periodic Script is available to collect data
+from such a boiler.
+
+The boiler creates a daily CSV file containing one-minute resolution values of various boiler parameters.
+The Okofen web interface to the boiler allows you to determine which boiler parameters are collected and
+stored in the CSV file.  Please see Okofen documentation for the process of selecting and enabling
+those parameters.
+
+The rest of this section describes the process for configuring the Periodic Script
+in BMON that acquires and stores the data from the Okofen CSV files.  As well as this
+documentation, there is also a [[PowerPoint Presentation|files/Okofen_BMON_setup.pptx]] that
+explains the configuration process.
