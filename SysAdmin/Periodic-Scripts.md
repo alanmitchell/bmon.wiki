@@ -194,6 +194,7 @@ explains the configuration process.
 
 The screenshot below shows an example of a configured Periodic Script for collecting data
 from an Okofen boiler:
+
 [[images/okofen_config.png]]
 
 The `File name of script` must be `okofen`.  The Okofen boiler creates a new CSV file once
@@ -215,7 +216,7 @@ in the string.
 **tz_data:**  (optional, defaults to `US/Alaska`) The controller/data-collector 
 in the boiler has a timezone setting that
 affects the timestamps of the values it records in the CSV files.  The timezone may not
-be set to the location of the boiler, for example the Hawaii timezone has been
+be correctly set to the location of the boiler, for example the Hawaii timezone has been
 used for Alaskan boilers.  Set this parameter to a timezone string found in [[this timezone
 database list|https://en.wikipedia.org/wiki/List_of_tz_database_time_zones]].
 
@@ -230,3 +231,30 @@ initial run of the script.  It is difficult to determine a case where you would 
 this parameter for more than one run of the script, as the script internally tracks the last
 CSV file loaded.
 
+The `okofen` Periodic Script collects all of the sensor values that have been
+enabled in the Okofen boiler.  Each of these sensor values is assigned a
+Sensor ID by BMON.  The table below gives examples of how the Okofen sensor
+names are translated into BMON Sensor IDs.
+
+The example in the table assumes that the `site_id` in the `Script Parameters` input
+box was set to `HainesSrCtr`:
+
+| Okofen Sensor Name | BMON Sensor ID |
+|--------------------|----------------|
+| P107 Flue/Flame temp | HainesSrCtr_P107 |
+| P112 Burner Startups | HainesSrCtr_P112 |
+| Boiler 1 | HainesSrCtr_boiler_1 |
+
+Here is the general rule.  All BMON Sensor IDs start with the `site_id`
+followed by a underbar character.  Then, if the Okofen sensor name 
+contains a 3-digit parameter number in the form Pxxx, that parameter 
+number (including the leading 'P') is added to the BMON Sensor ID.  If
+there is no parameter number in the Okofen sensor name, a translated
+version of the Okofen name is added to the BMON Sensor ID.  The translation
+converts all spaces and slashes to the underbar character, removes all period
+characters, and converts all letters to lower case.
+
+In order to see these sensors in the normal data display and analysis portion
+of BMON, they must be added to the `Sensors` table in the BMON Admin interface.
+This process is documented in the "Adding Sensors" section of the [[Adding
+Buildings and Sensors]] page.
