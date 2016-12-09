@@ -5,12 +5,14 @@ a piece of equipment or server connected to the Internet.
 - Creating and sending a report on a periodic basis.
 - Performing a maintenance task.
 
-There is currently one Periodic Script available in BMON: a script to collect
-tempeature and other data from Ecobee thermostats.  That Script is documented
+The *Periodic Script* feature of BMON can be used for this purpose. 
+There are currently two Periodic Scripts available in BMON: 1) a script to collect
+temperature and other data from Ecobee thermostats, 2) a script to collect data from
+an Okofen wood pellet boiler.  Those Scripts are documented
 further down this page.
 
-The *Periodic Script* feature of BMON can be used for this purpose.  To set up a periodic script,
-go to the Home screen in the BMON Admin interface and select *Periodic Scripts":
+To set up a periodic script, go to the Home screen in the BMON Admin 
+interface and select *Periodic Scripts":
 
 [[images/main_scr_period_script.png]]
 
@@ -189,3 +191,42 @@ The rest of this section describes the process for configuring the Periodic Scri
 in BMON that acquires and stores the data from the Okofen CSV files.  As well as this
 documentation, there is also a [[PowerPoint Presentation|files/Okofen_BMON_setup.pptx]] that
 explains the configuration process.
+
+The screenshot below shows an example of a configured Periodic Script for collecting data
+from an Okofen boiler:
+[[images/okofen_config.png]]
+
+The `File name of script` must be `okofen`.  The Okofen boiler creates a new CSV file once
+per day, presumably shortly after Midnight.  There is little harm in allowing the BMON
+Periodic Script to run much more frequently, as it simply exits if it has already downloaded
+the newest file.  `30 min` is a good choice.
+If Internet access to the boiler is unavailable for a period of time, BMON will automatically 
+retrieve multiple days of missed CSV files when Internet connectivity is restored.
+
+The `Script Parameters in YAML form` input can include the following parameters:
+
+**url:** (required) This is the URL for accessing the Okofen boiler.  The boiler access is usually
+on port 8888, so the URL must include this port number.  Here is an example: `http://64.182.156.18:8888`
+
+**site_id:** (required) This string ID is used to create unique Sensor IDs for the 
+values extract from the boiler.  A short descriptor of the site is best, with no spaces
+in the string.
+
+**tz_data:**  (optional, defaults to `US/Alaska`) The controller/data-collector 
+in the boiler has a timezone setting that
+affects the timestamps of the values it records in the CSV files.  The timezone may not
+be set to the location of the boiler, for example the Hawaii timezone has been
+used for Alaskan boilers.  Set this parameter to a timezone string found in [[this timezone
+database list|https://en.wikipedia.org/wiki/List_of_tz_database_time_zones]].
+
+**last_date_loaded:** (optional, normally determined from the last run of the script) The
+script internally keeps track of the last CSV file it successfully loaded, and then will
+request files after that date in subsequent runs of the script. If the script has never been
+run before, the first file it attempts to load is from a day two weeks ago.  This is rarely
+necessary, but you can override this behavior by entering in a `last_date_loaded` in a form
+like '2016-11-23'.  When the script next runs, it will start loading CSV files one day after
+that date.  You might use the parameter to avoid loading two weeks of older CSV files on the 
+initial run of the script.  It is difficult to determine a case where you would want to leave
+this parameter for more than one run of the script, as the script internally tracks the last
+CSV file loaded.
+
