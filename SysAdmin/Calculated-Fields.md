@@ -14,7 +14,7 @@ We will start by explaining the second use of Calculated Fields, i.e. gathering 
 
 ## Acquiring Weather Data from the Internet
 
-BMON can currently access outdoor dry-bulb temperature and wind speed data from the National Weather Service and from the Weather Underground service.  Here is an example of the needed configuration for the National Weather Service:
+BMON can currently access outdoor dry-bulb temperature, wind speed, and relative humidity data from the National Weather Service and dry-bulb temperature and wind speed from the Weather Underground service.  Here is an example of the needed configuration for the National Weather Service:
 
 [[images/calc_ex1.png]]
 
@@ -22,7 +22,7 @@ In the top box, a Sensor ID has been created, in this example: `elmendorf_temp`.
 
     stnCode: PAED
 
-The only changes necessary to acquire a wind speed value in miles per hour is to enter `getInternetWindSpeed` into the `Transform or Calculated Field Function Name` box, change the `Unit` to `velocity: mph`, and enter an appropriate Sensor ID and Title.
+The only changes necessary to acquire a wind speed value in miles per hour is to enter `getInternetWindSpeed` into the `Transform or Calculated Field Function Name` box, change the `Unit` to `velocity: mph`, and enter an appropriate Sensor ID and Title.  Acquiring relative humidity data in % RH requires entering `getInternetRH` into the`Transform or Calculated Field Function Name` box, and making appropriate unit and title changes elsewhere.
 
 ---
 
