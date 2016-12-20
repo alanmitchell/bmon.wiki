@@ -30,9 +30,11 @@ The `Widget Type` input is a dropdown showing the three different Widget types, 
 
 Next, the Sensor that you wish to display in this Graph is selected in the `Sensor` dropdown.  If you want to title the Graph with something other than the Sensor's title, you can enter the new title in the optional `Widget Title` box.
 
-If you look at the pictures of the Graph control above, you see that a portion of the vertical scale is colored Green.  The Green area designates the normal range of sensor values.  You enter the normal range by filling in the `Minimum normal value` and `Maximum normal value` inputs for the Dashboard item.  For this example, the normal ranges goes from a minimum value of 50 kW to a maximum value of 180 kW.
+If you look at the pictures of the Graph control above, you see that a portion of the vertical scale is colored Green.  The Green area designates the normal range of sensor values.  You enter the normal range by filling in the `Minimum normal value` and `Maximum normal value` inputs for the Dashboard item.  For this example, the normal ranges goes from a minimum value of 50 kW to a maximum value of 180 kW.  You will also note in the pictures above that if the most recent value of the sensor falls outside the Normal range, the dot on the graph and the sensor value label are colored Red as opposed to the normal black.
 
 Finally, the Graph Y-Axis has a starting value and ending value.  BMON will make reasonable estimates for these given what you put in for the Normal range.  But, if you want to explicitly specify the full range vertical axis, you can enter values for `Minimum axis value` and/or `Maximum axis value`.  In this example, the Minimum axis value is 0 kW and the Maximum axis value is 250 kW.
+
+In the sample Dashboard at the top of the page, one of the Graphs has two horizontal dashed red lines.  These lines indicate that [[Alerts|Sensor Alerts]] have been set to trigger at these values.
 
 Here are sample inputs for the Red/Green LED Widget:
 
