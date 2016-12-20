@@ -1,4 +1,4 @@
-BMON is an application that stores sensor data primarily from buildings and provides tools for users to analyze that data.  The application is built with the [[Python Django|https://www.djangoproject.com/]] web framework.  Most of the code for the application executes on the web server, although some JavaScript code runs in the user's browser to update the user interface and make data requests to the server.  The JavaScript code is actually written in [[Coffeescript|http://coffeescript.org/]] and then compiled into Javascript.  Charts and dashboard gauges utilize the [[Highcharts|http://www.highcharts.com/]] and [[Highstock|http://www.highcharts.com/products/highstock]] charting libraries; these libraries are not open source and have [[licensing requirements|http://shop.highsoft.com/highcharts.html]].
+BMON is an application that stores sensor data primarily from buildings and provides tools for users to analyze that data.  The application is built with the [[Python Django|https://www.djangoproject.com/]] web framework.  Most of the code for the application executes on the web server, although some JavaScript code runs in the user's browser to update the user interface and make data requests to the server.  The JavaScript code is actually written in [[Coffeescript|http://coffeescript.org/]] and then compiled into Javascript.  Charts and dashboard graphs utilize the open source [[Plotly|https://plot.ly/javascript/]] charting library.
 
 The diagram below shows the overall structure of the application.
 
@@ -105,7 +105,7 @@ class MultiBuildingChart(models.Model):
 
 You can see that the Multi-building Current Sensor Values report is produced by the [`currentvalues_multi.CurrentValuesMulti`](../blob/master/bmsapp/reports/currentvalues_multi.py) class.  If you wish to create an additional type of multi-building report, you need to add a new choice in `MULTI_CHART_CHOICES` and then create the class that the new report is mapped to in the `bmon/bmsapp/reports` directory.
 
-These chart classes all must have a `result()` method that returns the report/chart content.  This report/chart content is used to fill out the `id="results"` HTML div element on the Reports page in the browser.  The return value from the `result()` function is generally a Python dictionary with two keys: an `html` key and an `objects` key.  The value of the `html` key is the HTML that is inserted into the `results` div on the browser page.  The value of the `objects` key is a list of two-tuples, one two-tuple for each object that the browser needs to create.  Objects that the BMON client app knows how to create are Highcharts charts, Highstock charts, and Dashboards.  The fist element of the two-tuple is the object type that the browser should create (`highcharts`, `highstock`, or `dashboard`), and the second element is a configuration dictionary for that particular object.  For the Highchart and Highstock charts, this configuation dictionary is exactly the standard [[Highcharts options object|http://www.highcharts.com/docs/getting-started/how-to-set-options]].
+These chart classes all must have a `result()` method that returns the report/chart content.  This report/chart content is used to fill out the `id="results"` HTML div element on the Reports page in the browser.  The return value from the `result()` function is generally a Python dictionary with two keys: an `html` key and an `objects` key.  The value of the `html` key is the HTML that is inserted into the `results` div on the browser page.  The value of the `objects` key is a list of two-tuples, one two-tuple for each object that the browser needs to create.  Objects that the BMON client app knows how to create are Plotly charts and Dashboards.  The fist element of the two-tuple is the object type that the browser should create (`plotly` or `dashboard`), and the second element is a configuration dictionary for that particular object.
 
 ### Transforms and Calculated Fields
 
@@ -200,7 +200,7 @@ These class properties are converted to HTML attributes and sent to the browser 
 
 ### Updating the Main Chart/Report Content
 
-As the user changes inputs in the browser application, the main chart or report requires updating.  When an update is required, the browser makes a request to the server `reports/results/` URL, passing all of the user's inputs to the server.  The server responds with JSON content created from the `result()` method for the particular chart type being viewed.  This content was described above in the Report/Chart Creation section and consists of an HTML string and list of objects for the browser to create.  Here is the CoffeeScript code in `bmsapp.coffee` that requests that content from the server, inserts the HTML in the `results` div and then creates the requested browser objects (Highcharts charts, Highstock charts, and Dashboards.)
+As the user changes inputs in the browser application, the main chart or report requires updating.  When an update is required, the browser makes a request to the server `reports/results/` URL, passing all of the user's inputs to the server.  The server responds with JSON content created from the `result()` method for the particular chart type being viewed.  This content was described above in the Report/Chart Creation section and consists of an HTML string and list of objects for the browser to create.  Here is the CoffeeScript code in `bmsapp.coffee` that requests that content from the server, inserts the HTML in the `results` div and then creates the requested browser objects (Plotly charts and Dashboards.)
 
 ```coffee
 # Updates the results portion of the page
@@ -218,8 +218,7 @@ update_results = ->
     $.each results.objects, (ix, obj) ->
       [obj_type, obj_config] = obj
       switch obj_type
-        when 'highcharts' then new Highcharts.Chart(obj_config)
-        when 'highstock' then new Highcharts.StockChart(obj_config)
+        when 'plotly' then Plotly.plot(obj_config.renderTo, obj_config.data, obj_config.layout, obj_config.config)
         when 'dashboard' then ANdash.createDashboard(obj_config)
   ).fail (jqxhr, textStatus, error) ->
     $("body").css "cursor", "default"   # remove hourglass cursor
