@@ -127,7 +127,16 @@ A [Periodic Script](Periodic-Scripts#collect-data-from-okofen-wood-pellet-boiler
 
 [[images/oko_value_func.png]]
 
+Here are the two critical parameters that should be provided for the function, shown here with example values:
 
+    statusID: HainesSrCtr_P241
+    value: 127.17
+
+The `statusID` parameter gives the Sensor ID of the boiler's Status sensor.  For the example, the Sensor ID is `HainesSrCtr_P241`.  When this sensor reads a value of 5 or 6, the Okofen boiler is firing.
+
+The `value` parameter is the pellet consumption rate or heat output rate that occurs when the boiler is firing.  For this example, that rate is 127.17 pounds per day of pellets (the units were specified in the `Unit` entry of the sensor).
+
+The calculated field will generate pellet consumption rates or heat output rates for each 5 minute interval spanning the available Status data set.  It is often useful to the use the `Data Averaging` feature of the `Plot Sensor Values over Time` graph to see the average rates across day, week, or monthly periods.
 
 ## Mathematical Calculated Fields
 

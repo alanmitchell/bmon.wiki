@@ -258,3 +258,5 @@ In order to see these sensors in the normal data display and analysis portion
 of BMON, they must be added to the `Sensors` table in the BMON Admin interface.
 This process is documented in the "Adding Sensors" section of the 
 [[Adding Buildings and Sensors]] page.
+
+There is also a special `Calculated Field` function available that can create a Sensor that estimates the pellet consumption or heat output of the boiler by examining the Status (P241 parameter number) sensor of the boiler.  See [this page](Calculated-Fields#estimating-pellet-consumption-and-heat-output-of-an-okofen-pellet-boiler) for more details.
