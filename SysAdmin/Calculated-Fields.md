@@ -121,6 +121,14 @@ In this example, the Sensor ID is `29631`, an ID of a Monnit Dry Contact sensor.
 
 This special runtime function is also useful with Motion or Occupancy Sensors and 1-wire Motor Sensors used with the [[Mini-Monitor]].
 
+## Estimating Pellet Consumption and Heat Output of an Okofen Pellet Boiler
+
+A [Periodic Script](Periodic-Scripts#collect-data-from-okofen-wood-pellet-boilers) is available to collect data from Okofen Wood Pellet Boilers.  One of the Sensors collected indicates the Status of the boiler (the P241 sensor).  If the Boiler Status is in state 5 or 6, then the boiler is firing, consuming pellets, and producing heat.  A special calculated field has been created, `OkoValueFromStatus`, that allows you to create a new field showing the pellet consumption rate or the heat output rate of the boiler for every 5 minute interval.  Here is an example of the function in use:
+
+[[images/oko_value_func.png]]
+
+
+
 ## Mathematical Calculated Fields
 
 Unlike [[Transform Expressions]], there is unfortunately no general method for creating calculated fields through use of math expressions.  Instead, there are a number of predetermined functions available for creating calculated fields from existing sensor values.  The table below shows the functions available and use of the functions is explained in the section following the table.
