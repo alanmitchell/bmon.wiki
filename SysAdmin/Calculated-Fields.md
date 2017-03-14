@@ -89,7 +89,7 @@ The energy_parameter specifies which value will be read from the ARIS database:
 
 A value of 'EnergyQuantity' will be used by default if you don't include this parameter. 
 
-####` energy_multiplier` Optional Parameter
+#### `energy_multiplier` Optional Parameter
 The energy_multiplier is a multiplier that is used to scale the value that is read from the ARIS database. If you don't include the parameter, a value of 1.0 will be used by default. The value that is stored is calculated as:
 
 - For EnergyQuantity: `[stored value] = [value from ARIS] * energy_multiplier / [total hours in the read period]`
