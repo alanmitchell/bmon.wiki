@@ -123,7 +123,7 @@ This special runtime function is also useful with Motion or Occupancy Sensors an
 
 ## Estimating Pellet Consumption and Heat Output of an Okofen Pellet Boiler
 
-A [Periodic Script](Periodic Scripts#collect-data-from-okofen-wood-pellet-boilers) is available to collect data from Okofen Wood Pellet Boilers.  One of the Sensors collected indicates the Status of the boiler (the P241 sensor).  If the Boiler Status is in state 5 or 6, then the boiler is firing, consuming pellets, and producing heat.  A special calculated field has been created, `OkoValueFromStatus`, that allows you to create a new field showing the pellet consumption rate or the heat output rate of the boiler for every 5 minute interval.  Here is an example of the function in use:
+A [Periodic Script](Periodic_Scripts#collect-data-from-okofen-wood-pellet-boilers) is available to collect data from Okofen Wood Pellet Boilers.  One of the Sensors collected indicates the Status of the boiler (the P241 sensor).  If the Boiler Status is in state 5 or 6, then the boiler is firing, consuming pellets, and producing heat.  A special calculated field has been created, `OkoValueFromStatus`, that allows you to create a new field showing the pellet consumption rate or the heat output rate of the boiler for every 5 minute interval.  Here is an example of the function in use:
 
 [[images/oko_value_func.png]]
 
