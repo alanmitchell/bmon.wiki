@@ -88,12 +88,12 @@ must be entered into the [[BMON Django Settings file|How to Install BMON on a We
 not the owner of the Ecobee account.
 - For each Ecobee account where data extraction is desired, the *owner* of the account must
 authorize and add the BMON application to their Ecobee account.  To do this:
-    - Surf to the "ecobee_auth" web page in the BMON application.  For example, here is the URL
-    address to the page for BMON on the Analysis North server: https://bmon.analysisnorth.com/ecobee_auth/
+    - Surf to the "ecobee-auth" web page in the BMON application.  For example, here is the URL
+    address to the page for BMON on the Analysis North server: https://bmon.analysisnorth.com/ecobee-auth/
     Substitute the correct base URL for your server.
     - The page will generate a 4-character PIN that needs to be entered into the Ecobee account.
-    Follow the explicit instructions on `ecobee_auth` BMON page to complete the process.
-    Here is an example of the `ecobee_auth` page that generates the 4-character PIN:
+    Follow the explicit instructions on `ecobee-auth` BMON page to complete the process.
+    Here is an example of the `ecobee-auth` page that generates the 4-character PIN:
 [[images/ecobee_pin.png]]
     - After clicking the button for Step 2, a new page appears with a box containing two important
     token strings:
@@ -118,7 +118,7 @@ you will see that the `access_token` and `refresh_token` entries are gone.  This
 for alarm, as BMON internally has the new tokens stored.
 
 If the Account owner removes the BMON Application from the Ecobee account, or if some other
-authorization problem occurs, you will have to re-use the `ecobee_auth` page to acquire
+authorization problem occurs, you will have to re-use the `ecobee-auth` page to acquire
 new tokens.  Enter the new tokens into the "Script Parameters" input box to
 restore BMON's access to the Ecobee account.
 
