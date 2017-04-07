@@ -6,6 +6,7 @@
 - [[Multi-Building Charts]]
 - [[Sensor Alerts]]
 - [[Creating a Dashboard]]
+- [[Custom Reports]]
 - [[Transform Expressions]]
 - [[Calculated Fields]]
 - [[Periodic Scripts]]
