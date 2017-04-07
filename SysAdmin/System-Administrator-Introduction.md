@@ -30,6 +30,10 @@ A summary "Dashboard" can be created for any of the buildings in the BMON system
 
 This document describes how Dashboards are created.
 
+### [[Custom Reports]]
+
+A Custom Report allows you to combine any number of graphs, dashboards, or current value reports onto one web page.  The various elements can even come from different buildings. This document explains how to create Custom Reports.
+
 ### [[Transform Expressions]]
 
 Some sensors do not send data in a format that you would like to display.  Or, some sensors have small errors that need correction.  "Transform" expressions allow you to convert units or transform values before storage and display in BMON.
