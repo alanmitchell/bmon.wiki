@@ -8,7 +8,7 @@ Specific instructions are provided for:
 
 ## [[Monnit Wireless Sensors|http://http://www.monnit.com/]]
 
-Monnit wireless sensors transfer their collected data to the iMonnit Intenet site, where the data can viewed and the configuration of the sensor can be changed.  Fortunately, the iMonnit software has a feature that allows the wireless sensor data to be sent to a separate Internet site, such as a BMON web site.  To configure this feature for use with BMON, log in to the iMonnit system and perform the following steps to navigate to the page that allows you to configure a "Webhook":
+Monnit wireless sensors transfer their collected data to the iMonnit Internet site, where the data can viewed and the configuration of the sensor can be changed.  Fortunately, the iMonnit software has a feature that allows the wireless sensor data to be sent to a separate Internet site, such as a BMON web site.  To configure this feature for use with BMON, log in to the iMonnit system and perform the following steps to navigate to the page that allows you to configure a "Webhook":
 
 - On the home page after log in, click the cog icon in the upper right to access a drop-down menu.  Select "API/Webhook" on that menu.
 - A horizontal top menu bar is present on the resulting page.  Click "Webhook".
@@ -26,7 +26,7 @@ and here is the general form:
 
     [Base URL of BMON site]/readingdb/reading/store/?format=monnit&storeKey=[Store Key]
 
-The two parameters that are specific to your BMON site are the `Base URL of the BMON site` and the `Store Key` associated with your BMON site (found in the settings.py file).  Configuring this Webhook for the iMonnit site will cause *all* senosr readings to be sent to the BMON site and stored there.  No configuration at the sensor level is required.
+The two parameters that are specific to your BMON site are the `Base URL of the BMON site` and the `Store Key` associated with your BMON site (found in the settings.py file).  Configuring this Webhook for the iMonnit site will cause *all* subsequent sensor readings to be sent to the BMON site and stored there.  No configuration at the sensor level is required.
 
 You need to substitute the web URL for your BMON site in the `[URL of BMON site]` placeholder, and you need to substitute your Store Key in the `[store key]` placeholder. When you [[installed BMON on the web server|How to Install BMON on a Web Server]], you created and entered the Store Key as the `BMSAPP_STORE_KEY` setting in the BMON settings file.
 
