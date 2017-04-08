@@ -8,25 +8,31 @@ Specific instructions are provided for:
 
 ## [[Monnit Wireless Sensors|http://http://www.monnit.com/]]
 
-Monnit wireless sensors transfer their collected data to the iMonnit Intenet site, where the data can viewed and the configuration of the sensor can be changed.  Fortunately, the iMonnit software has a feature that allows the wireless sensor data to be sent to a separate Internet site, such as a BMON web site.  To configure this feature for use with BMON, log in to the iMonnit system and select the sensor you wish to configure.  Use the image below to utilize the export feature:
+Monnit wireless sensors transfer their collected data to the iMonnit Intenet site, where the data can viewed and the configuration of the sensor can be changed.  Fortunately, the iMonnit software has a feature that allows the wireless sensor data to be sent to a separate Internet site, such as a BMON web site.  To configure this feature for use with BMON, log in to the iMonnit system and perform the following steps to navigate to the page that allows you to configure a "Webhook":
+
+- On the home page after log in, click the cog icon in the upper right to access a drop-down menu.  Select "API/Webhook" on that menu.
+- A horizontal top menu bar is present on the resulting page.  Click "Webhook".
+- On the next page, click the "Configure Webhook" button near the top right corner.
+
+You are then presented with the form shown here:
 
 [[images/monnit_01.png]]
 
-And here is the dialog box that appears to allow you to configure the export of data to BMON:
+On this screen, only one input needs to the entered, the `Base URL (required)` input.  Here is a specific example of the input:
 
-[[images/monnit_02.png]]
-
-On this screen, only one input needs to the entered, the `Connection Information (required)` input.  Here is a specific example of the input:
-
-    https://bms.ahfc.us/readingdb/reading/{8}/store/?storeKey=123xyz890&val={18}&ts={4}
+    https://bms.ahfc.us/readingdb/reading/store/?format=monnit&storeKey=123xYz
 
 and here is the general form:
 
-    [URL of BMON site]/readingdb/reading/{8}/store/?storeKey=[store key]&val={18}&ts={4}
+    [Base URL of BMON site]/readingdb/reading/store/?format=monnit&storeKey=[Store Key]
+
+The two parameters that are specific to your BMON site are the `Base URL of the BMON site` and the `Store Key` associated with your BMON site (found in the settings.py file).  Configuring this Webhook for the iMonnit site will cause *all* senosr readings to be sent to the BMON site and stored there.  No configuration at the sensor level is required.
 
 You need to substitute the web URL for your BMON site in the `[URL of BMON site]` placeholder, and you need to substitute your Store Key in the `[store key]` placeholder. When you [[installed BMON on the web server|How to Install BMON on a Web Server]], you created and entered the Store Key as the `BMSAPP_STORE_KEY` setting in the BMON settings file.
 
-After Saving the dialog box, sensor data should be forwarded to the BMON site after it arrives at the iMonnit site.  On the previous configuration dialog, there is a `Last Result` field that shows the result from the last sensor post to BMON.  It should say `1 readings stored successfully` if the process is working.  If not, an error message will appear in this field.
+After Saving the dialog box, sensor data should be forwarded to the BMON site after it arrives at the iMonnit site.  On the previous configuration dialog, there is a `Last Result` field that shows the result from the last sensor post to BMON.  It should say `X readings stored successfully, O rejected` if the process is working.  If not, an error message will appear in this field.
+
+In the BMON system, each Monnit wireless sensor will appear with a BMON Sensor ID that is the same as the Monnit sensor ID; for example the Monnit Sensor with ID 139883 will appear in the BMON system with a Sensor ID of 139883.
 
 ## [[Mini-Monitor]]
 
