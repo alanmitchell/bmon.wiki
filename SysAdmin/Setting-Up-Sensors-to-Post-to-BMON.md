@@ -59,7 +59,7 @@ The Kors Poster does not send any time information when it posts the point value
 
 ## [Particle WiFi and Cellular Microcontroller Boards](https://www.particle.io/)
 
-[Particle](https://www.particle.io/) makes microcontroller boards with built-in WiFi or Cellular data connectivity.  In addition, firmware on the boards manages communication with an Internet server that provides a simple and robust Application Programming Interface (API) for sending and receiving data from the board.  These boards make it relatively simple to implement custom data collection systems that are able to post data to BMON.  This section describes how a configure a Particle board to deliver data to a BMON server.
+[Particle](https://www.particle.io/) makes microcontroller boards with built-in WiFi or Cellular data connectivity.  Firmware on the board manages communication with a Particle Internet server that provides a simple and robust Application Programming Interface (API) for sending and receiving data from the board.  These boards make it relatively simple to implement custom data collection systems that are able to post data to BMON.  This section describes how a configure a Particle board to deliver data to a BMON server.
 
 The essential steps involve:
 
@@ -88,11 +88,11 @@ Next, expand the `Advanced Settings` portion of the form to reveal the following
 
 [[images/particle_02.png]]
 
-As shown in the above screenshot, select the `JSON` option in the `Send Custom Data` section.  Then, enter a JSON object with two keys.  As the value of the `storeKey`, enter the BMON store key inside the quotes (from your BMON settings file).  As the value of the `format` key, enter the word `particle` inside the quotes. Leave other inputs at their defaults and click the `Create Webhook` button at the bottom of the page to complete creation of the Webhook.  Whenever a `bmon_store` event (for this example) is received by the Particle server, its data will be be forwarded to the BMON server.
+As shown in the above screenshot, select the `JSON` option in the `Send Custom Data` section.  Then, enter a JSON object with two keys.  As the value of the `storeKey`, enter the BMON store key inside the quotes (from your BMON settings file).  As the value of the `format` key, enter the word `particle` inside the quotes. Leave other inputs at their defaults and click the `Create Webhook` button at the bottom of the page to complete creation of the Webhook.  Whenever a `bmon_store` event (in this example) is received by the Particle server, its data will be be forwarded to the BMON server.
 
 ### Particle Event Format
 
-The Particle server is now prepared to forward data to the BMON server.  However, the Particle board must publish an event of the proper name in order for this transfer to occur.  Given the example above where we set the Event Name to `bmon_store`, here is an example of a Publish statement that will send two sensor values to the BMON server:
+The Particle server is now prepared to forward data to the BMON server.  However, the Particle board must publish an event of the proper name in order for this transfer to occur.  Given the example above where we set the Event Name to `bmon_store`, here is an example of a Publish statement coded on a Particle board that will send two sensor values to the BMON server:
 
     Particle.publish("bmon_store", "Ttank=103.4 Tdhw=98.4", 60, PRIVATE);
 
