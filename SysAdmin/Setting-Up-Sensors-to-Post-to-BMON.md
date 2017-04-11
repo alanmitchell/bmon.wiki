@@ -59,12 +59,12 @@ The Kors Poster does not send any time information when it posts the point value
 
 ## [Particle WiFi and Cellular Microcontroller Boards](https://www.particle.io/)
 
-[Particle](https://www.particle.io/) makes microcontroller boards with built-in WiFi or Cellular data connectivity.  In addition, firmware on the boards manages communication with an Internet server and provides a simple and robust Application Programming Interface (API) for sending and receiving data from the board.  These boards make it relatively simple to implement custom data collection systems that are able to post data to BMON.  This section describes how a configure a Particle board to deliver data to a BMON server.
+[Particle](https://www.particle.io/) makes microcontroller boards with built-in WiFi or Cellular data connectivity.  In addition, firmware on the boards manages communication with an Internet server that provides a simple and robust Application Programming Interface (API) for sending and receiving data from the board.  These boards make it relatively simple to implement custom data collection systems that are able to post data to BMON.  This section describes how a configure a Particle board to deliver data to a BMON server.
 
 The essential steps involve:
 
 - Creating a Webhook in your Particle account that forwards data from events to the BMON server.
-- Writing code for the Particle board that publishes an event with data in the correct format from consumption by the BMON server.
+- Writing code for the Particle board that publishes an event with data in the correct format for consumption by the BMON server.
 
 ### Create a Webhook on the Particle Server
 
@@ -92,7 +92,22 @@ As shown in the above screenshot, select the `JSON` option in the `Send Custom D
 
 ### Particle Event Format
 
+The Particle server is now prepared to forward data to the BMON server.  However, the Particle board must publish an event of the proper name in order for this transfer to occur.  Given the example above where we set the Event Name to `bmon_store`, here is an example of a Publish statement that will send two sensor values to the BMON server:
 
+    Particle.publish("bmon_store", "Ttank=103.4 Tdhw=98.4", 60, PRIVATE);
+
+The sensor names and values appear in the second parameter.  The sensor name and the sensor value are separated by an equal sign, with no embedded spaces.  The different sensors are separated by spaces.  These two sensor readings will show up at the BMON server with the following two Sensor IDs, assuming the ID number of the Particle board is `260034000c47343432313031`:
+
+    260034000c47343432313031_Ttank
+    260034000c47343432313031_Tdhw
+
+The sensor readings will be timestamped with the time they were received at the Particle server.  If you want the readings to be timestamped at some offset prior to the time they were published, you can cause that to occur by special formatting in the `publish` statement.  Here is an example:
+
+    Particle.publish("bmon_store", "Ttank=103.4a Tdhw=98.4 a=300")
+
+In this example, the timestamp for the `Ttank` reading will be 300 seconds prior to the publish time, because an `a` is appended to the `Ttank` reading.  Since no `a` is appended to `Tdhw`, its timestamp will be the publish time with no adjustment.  The `a=300` part of the message is where the adjustment in seconds is set.  The adjustment should be an integer value of seconds.
+
+This feature is particularly useful when the Particle board is averaging a number of readings over a set interval, and the average value is being published.  The most accurate point in time to associate the average value with is the middle of the averaging interval, not the time when the value is published.  If the averaging interval is 10 minutes (600 seconds), moving the timestamp back 300 seconds from the publish time is desirable and can be accomplished using the feature described above.
 
 ## General Instructions for Posting Data from Other Systems
 
