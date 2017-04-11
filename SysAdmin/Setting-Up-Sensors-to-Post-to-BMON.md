@@ -57,7 +57,40 @@ The `[store key]` placeholder has the same meaning as before.
 
 The Kors Poster does not send any time information when it posts the point values.  BMON will timestamp the readings when they arrive at the BMON system.
 
-## [[Particle.io WiFi and Cellular Microcontroller Boards]]
+## [Particle WiFi and Cellular Microcontroller Boards](https://www.particle.io/)
+
+[Particle](https://www.particle.io/) makes microcontroller boards with built-in WiFi or Cellular data connectivity.  In addition, firmware on the boards manages communication with an Internet server and provides a simple and robust Application Programming Interface (API) for sending and receiving data from the board.  These boards make it relatively simple to implement custom data collection systems that are able to post data to BMON.  This section describes how a configure a Particle board to deliver data to a BMON server.
+
+The essential steps involve:
+
+- Creating a Webhook in your Particle account that forwards data from events to the BMON server.
+- Writing code for the Particle board that publishes an event with data in the correct format from consumption by the BMON server.
+
+### Create a Webhook on the Particle Server
+
+- Assuming your are logged into your Particle account, select the `CONSOLE` item from the right side of the top menu bar.
+- From the resulting page, select the `Integrations` icon at the bottom of the left sidebar menu.
+- Click the large plus sign to create a `NEW INTEGRATION`, and then choose `Webhook` for the type of Integration.
+
+The top part of the resulting form should look like the following, except the following includes sample inputs:
+
+[[images/particle_01.png]]
+
+For the `Event Name` input, make up a name for the event that will be published by your Particle board.  In this sample, the event name was called `bmon_store`.
+
+In the `URL` input box, enter a URL with the format:
+
+    [Base URL of BMON site]/readingdb/reading/store/
+
+In the sample shown, the `Base URL of BMON site` is `https://bmon.analysisnorth.com`.
+
+Next, expand the `Advanced Settings` portion of the form to reveal the following inputs:
+
+[[images/particle_02.png]]
+
+As shown in the above screenshot, select the `JSON` option in the `Send Custom Data` section.  Then, enter a JSON object with two keys.  As the value of the `storeKey`, enter the BMON store key inside the quotes (from your BMON settings file).  As the value of the `format` key, enter the word `particle` inside the quotes. Leave other inputs at their defaults and click the `Create Webhook` button at the bottom of the page to complete creation of the Webhook.  Whenever a `bmon_store` event (for this example) is received by the Particle server, its data will be be forwarded to the BMON server.
+
+### Particle Event Format
 
 
 
