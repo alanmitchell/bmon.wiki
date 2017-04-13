@@ -27,12 +27,10 @@ The easiest way to embed a BMON chart, report, or dashboard is to navigate to th
 
 Clicking the link will bring up a dialog that shows the text that you need to include in custom report to embed the chart. Click the `Copy to Clipboard` button and then paste (Ctrl+V) the text into the _Report Content_ for the Custom Report that you are building. The text will look something like this:
 
-```
-<!--- Embedded BMON Chart: Plot Sensor Values over Time --->
-<script src="/reports/embed/?select_group=0&select_bldg=2&select_chart=2&select_sensor=37&averaging_time=0&time_period=7" style="width: 930px" async></script>
-```
+    <!--- Embedded BMON Chart: Plot Sensor Values over Time --->
+    <script src="/reports/embed/?select_group=0&select_bldg=2&select_chart=2&select_sensor=37&averaging_time=0&time_period=7" style="width: 930px" async></script>
 
-The text on the first line, between <!--- and --> is just a label to help you keep track of what you've embedded. Feel free to edit that portion to create a more meaningful label.
+The text on the first line, between `<!---` and `--->` is just a label to help you keep track of what you've embedded. Feel free to edit that portion to create a more meaningful label.
 
 The text inside the `<script>` tag is HTML code that describes the report that is embedded and if you make changes it is possible that the chart won't render correctly. But, if you are familiar with HTML, you can use the `style` attribute to control the size or appearance of the embedded chart.
 
