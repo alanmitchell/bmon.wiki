@@ -21,7 +21,11 @@ Here are the inputs for entering a new Custom Report:
 
 There are many great resources online for learning to use Markdown syntax, including [this tutorial](http://www.markdowntutorial.com/).  There is also some more information on adding links and images under the BMON documentation for [[Adding Buildings and Sensors]].
 
-The easiest way to embed a BMON chart or report is to navigate to the chart on your BMON system (in the regular interface, not the Admin interface), and to click the `-- Get Link ---` link that is below the bottom right corner of the chart. That will bring up a dialog that shows the text that you need to include in custom report to embed the chart. Click the `Copy to Clipboard` button and then paste (Ctrl+V) the text into the _Report Content_ for the Custom Report that you are building. The text will look something like this:
+The easiest way to embed a BMON chart, report, or dashboard is to navigate to the chart on your BMON system (in the regular interface, not the Admin interface), and to click the `-- Get Link --` link that is below the bottom right corner of the chart. Here is an example of where the `-- Get Link --` appears:
+
+[[images/get_link.png]]
+
+Clicking the link will bring up a dialog that shows the text that you need to include in custom report to embed the chart. Click the `Copy to Clipboard` button and then paste (Ctrl+V) the text into the _Report Content_ for the Custom Report that you are building. The text will look something like this:
 
 ```
 <!--- Embedded BMON Chart: Plot Sensor Values over Time --->
