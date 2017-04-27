@@ -56,7 +56,7 @@ Here is a more complicated schedule:
 
 The input allows for multiple lines of entry, each line being a different set of occupied periods.  Days are separated from time ranges with a colon.  Days can be abbreviated or spelled out.  Day ranges like `Mon-Fri` are valid, or individual days can be separated by commas, like `M, W, F`.  Start and end times are separated by a `-`, and multiple time ranges can be separated by a comma as shown in the prior example.
 
-**Annotations for events in the building's timeline:** (Optional) If a significant changes(s) have occurred in a building's timeline (i.e. an energy retrofit, addition,change in mechanical system, etc.), this input gives you the ability to annotate those dates on the BMON timeseries charts. The input allows for multiple lines of entry, with each line representing an event that will show up on the timeseries. On each line, enter the text that will be displayed on the chart followed by a colon followed by the date (e.g. Boiler Replaced: 1/1/2017). The date can include also include a time of day if desired. 
+**Annotations for events in the building's timeline:** (Optional) If significant changes have occurred in a building's timeline (i.e. energy retrofits, additions, changes to mechanical system, etc.), this input gives you the ability to annotate those dates on the BMON timeseries charts. The input allows for multiple lines of entry, with each line representing an event that will show up on the timeseries. On each line, enter the text that will be displayed on the chart followed by a colon followed by the date where the annotation will appear. The date can include also include a time of day if desired. 
 
 Here is a sample entry:
 
