@@ -315,7 +315,7 @@ The above tags are always included with every sensor reading point sent to Influ
 
 For all sensors associated with that building, these properties will be made into key/value pairs and sent as tags with the sensor readings.  Tag Names will be "cleaned" by substituting the underbar "_" character for spaces and Tag Values will be "cleaned" by substituting the dash character "-" for spaces.
 
-Also, if any of the Additional Properties for a Building or Sensor use the same Tag Name as an automatically-create Tag Name, the user-entered Tag will override the automatically-created Tag.
+Also, if any of the Additional Properties for a Building or Sensor use the same Tag Name as an automatically-created Tag Name, the user-entered Tag will override the automatically-created Tag.
 
 When creating dashboards in Grafana, all of the Tag Names and Values will automatically be displayed as choice lists when creating data queries to feed your dashboard.
 
