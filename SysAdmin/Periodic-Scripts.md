@@ -3,6 +3,7 @@ There are a number of tasks that are useful to run on a periodic basis, such as:
 - Acquiring a batch of new sensor readings or data to store in BMON from  
 a piece of equipment or server connected to the Internet.
 - Creating and sending a report on a periodic basis.
+- Sending data from the BMON database to a different database.
 - Performing a maintenance task.
 
 The *Periodic Script* feature of BMON can be used for this purpose. 
@@ -260,3 +261,51 @@ This process is documented in the "Adding Sensors" section of the
 [[Adding Buildings and Sensors]] page.
 
 There is also a special `Calculated Field` function available that can create a Sensor that estimates the pellet consumption or heat output of the boiler by examining the Status (P241 parameter number) sensor of the boiler.  See [this page](Calculated-Fields#estimating-pellet-consumption-and-heat-output-of-an-okofen-pellet-boiler) for more details.
+
+## Send BMON Data to an InfluxDB Time-Series Database
+
+[InfluxDB](https://docs.influxdata.com/influxdb/) is a database optimized for storing and querying Time Series data, such as the data collected from sensors.  This database is also supported as a data source for the [Grafana Time Series Analytics package](https://grafana.com/), which is a leading software package for creating graphical dashboards displaying time-series data.  Both InfluxDB and Grafana are open source software.  A BMON Periodic Script is available that will periodically send all new BMON sensor data to an InfluxDB database.  A installation of Grafana can then display that data in a dashboard.
+
+To understand configuration of this Periodic Script, you need to have a reasonable understanding of the use of an InfluxDB database, as described on the [InfluxDB documentation page](https://docs.influxdata.com/influxdb/).
+
+Here is a screenshot of a sample Periodic Script configuration that sends data to an InfluxDB database:
+
+[[images/influxdb_config.png]]
+
+The `File name of script` must be `influxdb`. The `Script Parameters in YAML form` input can include the following parameters:
+
+**influx_url:** (required) This is the HTTP URL that allows writing to the InfluxDB database.  If the write does not occur on the standard HTTP(s) port, then the port number should be included in the URL, as shown in this example.
+
+**database_name:** (required) An InfluxDB server can contain multiple databases.  In this parameter, specify the name of the InfluxDB database to write the BMON sensor readings into.
+
+**username:** (required if InfluxDB is using authentication) The InfluxDB username to authenticate with, which must have write privileges on the target database.
+
+**password:** (required if InfluxDB is using authentication) The password associated with the above username.
+
+**measurement:** (defaults to 'reading') Every point in the InfluxDB database has a "measurement" type associated with it.  This Periodic Script stores all of the BMON sensor readings under one measurement, which defaults to 'reading'.  However, you can change the measurement type with this parameter.
+
+**value_field:** (defaults to 'value') Every point in the InfluxDB database has one or more field values.  All of the BMON sensor readings sent by the Periodic Script are stored in one field, and the default name of that field is 'value'.  That field name can be changed with this parameter.
+
+**reach_back:**  (default = 14, measured in days) The first time the Periodic Script runs, it decides how much historical data to send to the InfluxDB database.  
+The `reach_back` parameter determines the amount of historical data sent, and it is measured in days.  In subsequent runs of this Script, only new data is sent to the InfluxDB database.
+
+**ignore_last_rec:**  (default = False)  If this parameter is set to True, the script will send all historical data up to the `reach_back` limit, even if the script has run before and sent that data.  This can be used to repopulate a database that has been reset or cleaned of old data.  This parameter should *not* be set to True on a continual basis, as that will cause the Script to send all historical data (up to the `reach_back` limit) every time the script runs.
+
+InfluxDB allows each point in the database to be described by any number of "tags".  A tag is a key/value pair that adds metadata to the database record. An example tag would be "sensor_id=451897", which gives the Sensor ID associated with this particular sensor reading.  These tags are used to select out particular data points from the Database.  Grafana knows how to build queries using these tags.
+
+When BMON sends data to the InfluxDB database, it automatically adds a number of tags to every sensor reading sent.  Here are the list of tags that are automatically created by the BMON Periodic Script.  Also note that all tag values sent by BMON are all "cleaned" by replacing spaces, the equals sign, and commas with the dash/hyphen character, '-'.  Further, if the replacement results in more than one dash in a row, the string of dashes is reduced to one.
+
+`building_title`: The value of this tag is the title of the Building associated with the sensor reading (as entered in the 'Buildings' table of the BMON Admin interface), e.g. 'building_title=Kaluza-House'.  Note that if a sensor reading is associated with *more than one* building, the sensor reading is sent multiple times to the InfluxDB database, once for each associated building.
+
+`latitude`: The latitude of the associated Building (again, as entered in the Building table of the BMON Admin interface).
+
+`longitude`: The longitude of the associated building.
+
+`sensor_group`: The Sensor Group chosen when the sensor was associated with the Building in BMON.
+
+`sensor_id`:  The Sensor ID for the sensor, as entered in the `Sensors` table in the BMON Admin interface.
+
+`sensor_title`: The Sensor Title, as entered in the `Sensors` table in the BMON Admin interface.
+
+`unit`: The measurement unit type for the sensor, such as 'deg-F' or 'kWh'.
+
