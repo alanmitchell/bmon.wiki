@@ -309,3 +309,13 @@ When BMON sends data to the InfluxDB database, it automatically adds a number of
 
 `unit`: The measurement unit type for the sensor, such as 'deg-F' or 'kWh'.
 
+The above tags are always included with every sensor reading point sent to InfluxDB.  In addition, you can have other tags sent with the readings by filling in `Additional Properties` input boxes found both in the `Buildings` BMON Admin table and in the `Sensors` BMON Admin table.  Any key/value pairs that you enter into these spots will also be sent along with the readings to InfluxDB.  Here is an example of two additional properties that were entered for a particular Building:
+
+[[images/additional_props.png]]
+
+For all sensors associated with that building, these properties will be made into key/value pairs and sent as tags with the sensor readings.  Tag Names will be "cleaned" by substituting the underbar "_" character for spaces and Tag Values will be "cleaned" by substituting the dash character "-" for spaces.
+
+Also, if any of the Additional Properties for a Building or Sensor use the same Tag Name as an automatically-create Tag Name, the user-entered Tag will override the automatically-created Tag.
+
+When creating dashboards in Grafana, all of the Tag Names and Values will automatically be displayed as choice lists when creating data queries to feed your dashboard.
+
